@@ -714,37 +714,39 @@
     transform: translateY(-50%);
   }
 
-  /* Project Intro & Details White Cards */
+  /* Use the same text edge and spacing in both project cards. */
   .framer-UEmye .framer-1jpt73i,
   .framer-UEmye .framer-1deg6hj {
     flex: none !important;
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
-    padding: 28px 20px !important;
-    gap: 24px !important;
+    padding: 24px 20px !important;
+    gap: 18px !important;
     box-sizing: border-box !important;
   }
 
-  .framer-UEmye .framer-u4mbgy,
-  .framer-UEmye .framer-1pje7xa {
+  .framer-UEmye :is(.framer-u4mbgy, .framer-1pje7xa, .framer-1vl3u0n, .framer-5tvt6s) {
     width: 100% !important;
     max-width: 100% !important;
   }
 
   .framer-UEmye .framer-1pje7xa p {
-    font-size: clamp(1.65rem, 0.85rem + 4.5vw, 2.35rem) !important;
-    --framer-font-size: clamp(1.65rem, 0.85rem + 4.5vw, 2.35rem) !important;
-    line-height: 1.16 !important;
+    font-size: clamp(1.625rem, 0.95rem + 3.7vw, 2.125rem);
+    line-height: 1.2;
     white-space: normal;
-    text-align: center !important;
-    --framer-text-alignment: center !important;
+    text-wrap: balance;
   }
 
-  .framer-UEmye .framer-1vl3u0n,
-  .framer-UEmye .framer-5tvt6s {
-    width: 100% !important;
-    max-width: 100% !important;
+  .framer-UEmye :is(.framer-1vl3u0n, .framer-5tvt6s) p {
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: normal;
+    color: #484848;
+  }
+
+  .framer-UEmye :is(.framer-1jpt73i, .framer-1deg6hj) p {
+    text-align: start;
   }
 
   /* Let long client names and project captions wrap inside their cards. */
@@ -753,12 +755,33 @@
     row-gap: 4px;
   }
 
+  .framer-UEmye .framer-jsiwb1 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .framer-UEmye .framer-2ryoo4 {
+    justify-content: flex-start;
+    column-gap: 6px;
+  }
+
   .framer-UEmye :is(.framer-jsiwb1, .framer-2ryoo4, .framer-1wrt8q8) > [data-framer-component-type="RichTextContainer"] {
     min-width: 0;
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
-    --framer-text-alignment: center;
+  }
+
+  .framer-UEmye .framer-jsiwb1 p {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .framer-UEmye :is(.framer-23aeh6, .framer-2ryoo4) p {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: #555;
   }
 
   #mq-work-back-btn {
