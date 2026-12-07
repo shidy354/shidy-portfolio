@@ -448,10 +448,6 @@
     box-sizing: border-box;
   }
 
-  #mq-work-stage > .framer-1c9ddo {
-    display: none;
-  }
-
   #mq-work-stage > :is(.framer-y3ketf, .framer-1nz7vgs) {
     position: relative;
     inset: auto;

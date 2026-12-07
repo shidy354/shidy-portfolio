@@ -1837,28 +1837,14 @@ def build_work_page():
         '<a id="mq-work-stage" as="a" class="framer-D4tq9 framer-16v1ena framer-v-16v1ena framer-ph0xho" data-framer-name="Figure-AI" href="/project/performance-marketing"'
     )
 
-    # 4 authentic project categories (Performance Marketing, Social Media, Photography, Graphic Design)
-    # Tag each card image with data-upload-slot, data-default-src, data-mq-img-key
-    work_cards = [
-        ("framer-13q0nik", "https://framerusercontent.com/images/QBRWSy2I75Mr05BdrILRJlEPQ0.png?width=2006&height=1928", "project-1-thumb", "performance-marketing"),
-        ("framer-y53e3o", "https://framerusercontent.com/images/puj414H595kzAhvt64oqA5ABww.png?width=1186&height=1430", "project-2-thumb", "social-media-marketing"),
-        ("framer-1n55jnw", "https://framerusercontent.com/images/LTnOPpCgyRqaRh7fvSd4DPxOIE.jpg?width=1080&height=2418", "project-3-thumb", "photography"),
-        ("framer-cj93o9", "https://framerusercontent.com/images/LhMDS3FVEOTl2C1W25A9eqXd8.png?width=1338&height=1740", "project-4-thumb", "graphic-design"),
-    ]
-
-    for card_cls, default_src, slot_id, p_slug in work_cards:
-        cur_src = uploads.get(slot_id) or default_src
-        pattern = re.compile(
-            r'(<div class="' + re.escape(card_cls) + r'"[^>]*>.*?)(<img[^>]+>)(.*?</div>\s*</div>\s*</div>\s*</div>)',
-            re.S
-        )
-        def repl_card_img(m, src_val=cur_src, def_s=default_src, s_id=slot_id, slg=p_slug):
-            return (
-                m.group(1)
-                + f'<img data-upload-slot="{s_id}" data-default-src="{def_s}" data-mq-img-key="work_card_{slg}" decoding="async" src="{src_val}" alt="{slg}" style="display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover">'
-                + m.group(3)
-            )
-        html = pattern.sub(repl_card_img, html, count=1)
+    # The category stage shows its background and text only.
+    html = re.sub(
+        r'<div class="framer-1c9ddo"[^>]*>.*?(?=<div class="framer-y3ketf")',
+        '',
+        html,
+        count=1,
+        flags=re.S,
+    )
 
     # Initial title
     html = replace_div_p_inner(html, "framer-y3ketf", [make_char_spans("performance marketing")])
@@ -1871,7 +1857,7 @@ def build_work_page():
 
     work_smooth_css = """
 <style id="mq-work-smooth-css">
-/* Give each of the 4 triggers a generous 75vh scroll height and hide unused triggers 5..7 & cards 4..6 */
+/* Give each active category 75vh of scroll space and hide unused triggers. */
 .framer-EPAlv .framer-1pkji1h,
 .framer-EPAlv .framer-co8cat,
 .framer-EPAlv .framer-12frvba,
@@ -1880,50 +1866,30 @@ def build_work_page():
 }
 .framer-EPAlv .framer-1vcypof,
 .framer-EPAlv .framer-1uz1o8a,
-.framer-EPAlv .framer-1gk1fh7,
-.framer-D4tq9 .framer-11ywm1l,
-.framer-D4tq9 .framer-13h88pp,
-.framer-D4tq9 .framer-rjpne7 {
+.framer-EPAlv .framer-1gk1fh7 {
   display: none !important;
 }
 
-/* Ensure sticky stage and 3D container handle wheel and touch fluidly */
+/* Keep scrolling responsive across the category stage. */
 .framer-1auh2b4,
-#mq-work-stage,
-.framer-1c9ddo,
-.framer-1c9ddo * {
+#mq-work-stage {
   touch-action: pan-y !important;
 }
 #mq-work-stage {
   cursor: pointer;
   transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.framer-13q0nik,
-.framer-y53e3o,
-.framer-1n55jnw,
-.framer-cj93o9 {
-  will-change: transform, opacity;
-  pointer-events: auto;
-}
 </style>
 """
 
     work_rolodex_js = """
-  /* Smooth 3D Rolodex Physics for 4 Work Categories */
+  /* Keep the Work category in sync with the scroll position. */
   var SLOTS = [
     { title: 'performance marketing', slug: 'performance-marketing', bg: 'rgba(0, 0, 0, 0)' },
     { title: 'social media marketing', slug: 'social-media-marketing', bg: 'rgb(116, 61, 255)' },
     { title: 'photography', slug: 'photography', bg: 'rgb(204, 29, 29)' },
     { title: 'graphic design', slug: 'graphic-design', bg: 'rgb(27, 204, 130)' }
   ];
-
-  var midSelectors = [
-    '.framer-13q0nik', /* slot 0: Performance Marketing */
-    '.framer-y53e3o',  /* slot 1: Social Media Marketing */
-    '.framer-1n55jnw', /* slot 2: Photography */
-    '.framer-cj93o9'   /* slot 3: Graphic Design */
-  ];
-  var cardEls = midSelectors.map(function(sel) { return document.querySelector(sel); });
 
   var currentSlot = -1;
   var smoothProgress = 0;
@@ -1969,19 +1935,6 @@ def build_work_page():
       smoothProgress = targetProgress;
     }
 
-    cardEls.forEach(function(el, s) {
-      if (!el) return;
-      var diff = s - smoothProgress;
-      var absDiff = Math.abs(diff);
-      /* Smooth 3D rotation & depth interpolation */
-      var rotX = Math.max(-90, Math.min(90, -diff * 90));
-      var zOffset = (absDiff < 0.02) ? 1 : (-absDiff * 210);
-      var yOffset = diff * 28;
-      var opacity = Math.max(0, 1 - (absDiff * 0.85));
-      el.style.transform = 'translate3d(0px, ' + yOffset.toFixed(2) + 'px, ' + zOffset.toFixed(2) + 'px) rotateX(' + rotX.toFixed(2) + 'deg)';
-      el.style.opacity = opacity.toFixed(3);
-    });
-
     var nearestSlot = Math.round(smoothProgress);
     updateActiveSlotMeta(nearestSlot);
     requestAnimationFrame(tickRolodex);
@@ -1989,21 +1942,6 @@ def build_work_page():
 
   /* Listen to native window scroll immediately */
   window.addEventListener('scroll', computeTargetProgress, { passive: true });
-
-  /* Make clicking a visible background card smoothly scroll directly to it */
-  cardEls.forEach(function(el, idx) {
-    if (!el) return;
-    el.addEventListener('click', function(e) {
-      if (idx !== currentSlot) {
-        e.preventDefault();
-        e.stopPropagation();
-        var docEl = document.documentElement;
-        var maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-        var targetY = (idx / (SLOTS.length - 1)) * maxScroll;
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
-      }
-    });
-  });
 
   updateActiveSlotMeta(0);
   requestAnimationFrame(tickRolodex);
