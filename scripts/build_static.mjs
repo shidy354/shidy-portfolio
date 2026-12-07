@@ -4,9 +4,9 @@ const site = 'https://shidy-portfolio.vercel.app';
 const output = 'dist';
 const pages = {
   'v2-home': '/',
-  'v2-work': '/v2/work',
-  'v2-about': '/v2/about',
-  'v2-contact': '/v2/contact',
+  'v2-work': '/work',
+  'v2-about': '/about',
+  'v2-contact': '/contact',
   'v2-project': null,
 };
 const assets = new Set(['assets/mobile.css', 'assets/mobile.js', 'assets/uploads/about-portrait.jpg']);
@@ -32,8 +32,8 @@ for (const [page, route] of Object.entries(pages)) {
     assets.add(asset.slice(1));
   }
   const published = preparePage(html, route);
-  writeFileSync(output + '/' + page + '.html', published);
-  if (route === '/') writeFileSync(output + '/index.html', published);
+  const filename = route === '/' ? 'index' : route?.slice(1) ?? 'project-detail';
+  writeFileSync(output + '/' + filename + '.html', published);
 }
 
 for (const asset of assets) {

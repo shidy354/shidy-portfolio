@@ -4,28 +4,65 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/project/:slug",
+      "destination": "/project-detail"
+    }
+  ],
+  "redirects": [
+    {
       "source": "/v2",
-      "destination": "/v2-home"
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v2-home",
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/v2/work",
-      "destination": "/v2-work"
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/v2-work",
+      "destination": "/work",
+      "permanent": true
     },
     {
       "source": "/v2/about",
-      "destination": "/v2-about"
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/v2-about",
+      "destination": "/about",
+      "permanent": true
     },
     {
       "source": "/v2/contact",
-      "destination": "/v2-contact"
+      "destination": "/contact",
+      "permanent": true
     },
     {
-      "source": "/v2/project/(.*)",
-      "destination": "/v2-project"
+      "source": "/v2-contact",
+      "destination": "/contact",
+      "permanent": true
     },
     {
-      "source": "/v2/(.*)",
-      "destination": "/v2-project"
+      "source": "/v2-project",
+      "destination": "/project/performance-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/v2/project/:slug",
+      "destination": "/project/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/v2/:slug",
+      "destination": "/project/:slug",
+      "permanent": true
     }
   ]
 }

@@ -30,13 +30,13 @@ class AutoSaveHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         query = ('?' + self.path.split('?', 1)[1]) if '?' in self.path else ''
         if clean_path in ('', 'index', 'index.html', 'v2'):
             self.path = '/v2-home.html' + query
-        elif clean_path == 'v2/work':
+        elif clean_path in ('work', 'v2/work'):
             self.path = '/v2-work.html' + query
-        elif clean_path == 'v2/about':
+        elif clean_path in ('about', 'v2/about'):
             self.path = '/v2-about.html' + query
-        elif clean_path == 'v2/contact':
+        elif clean_path in ('contact', 'v2/contact'):
             self.path = '/v2-contact.html' + query
-        elif clean_path.startswith('v2/project/') or clean_path.startswith('v2/'):
+        elif clean_path.startswith(('project/', 'v2/')):
             self.path = '/v2-project.html' + query
 
     def do_GET(self):

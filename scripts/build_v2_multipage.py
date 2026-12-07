@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the 100% authentic Multi-Page Margot Quinn portfolio (/v2, /v2/work, /v2/about, /v2/contact, /v2/project/:slug)
+Builds the 100% authentic Multi-Page Margot Quinn portfolio (/, /work, /about, /contact, /project/:slug)
 directly from the 5 original Margot Quinn Framer HTML pages:
 - margot_raw.html     -> v2-home.html (& v2.html)
 - margot_work.html    -> v2-work.html
@@ -260,15 +260,15 @@ def clean_common_framer_html(html, active_page, page_title):
         html
     )
 
-    # 4. Rewrite navbar and internal links to /v2 multi-page routes
-    html = html.replace('href="./work"', 'href="/v2/work"')
-    html = html.replace('href="../work"', 'href="/v2/work"')
-    html = html.replace('href="./about"', 'href="/v2/about"')
-    html = html.replace('href="../about"', 'href="/v2/about"')
-    html = html.replace('href="./contact"', 'href="/v2/contact"')
-    html = html.replace('href="../contact"', 'href="/v2/contact"')
-    html = html.replace('href="./"', 'href="/v2"')
-    html = html.replace('href="../"', 'href="/v2"')
+    # 4. Rewrite navbar and internal links to the public page routes
+    html = html.replace('href="./work"', 'href="/work"')
+    html = html.replace('href="../work"', 'href="/work"')
+    html = html.replace('href="./about"', 'href="/about"')
+    html = html.replace('href="../about"', 'href="/about"')
+    html = html.replace('href="./contact"', 'href="/contact"')
+    html = html.replace('href="../contact"', 'href="/contact"')
+    html = html.replace('href="./"', 'href="/"')
+    html = html.replace('href="../"', 'href="/"')
 
     # 5. Replace center navbar logo text "margot" -> "shidy"
     html = re.sub(r'>margot</p>', '>shidy</p>', html)
@@ -573,7 +573,7 @@ body.mq-edit-text-on p.framer-text span {
   animation: mqFadeSlideIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* 5. Smooth 3D Rolodex Transitions on /v2/work */
+/* 5. Smooth 3D Rolodex Transitions on /work */
 #mq-work-stage {
   transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -861,16 +861,16 @@ def build_common_runtime_js(page_key, extra_js=""):
     back_btn_html = ""
     if page_key == "project":
         back_btn_html = (
-            '<a id="mq-work-back-btn" href="/v2/work" title="Kembali ke Work">'
+            '<a id="mq-work-back-btn" href="/work" title="Kembali ke Work">'
             '<svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0l7 7m-7-7l7-7"/></svg>'
             '<span>Back to Work</span></a>\n'
         )
     return f"""
 {back_btn_html}<div id="mq-mobile-nav-overlay" onclick="this.classList.remove('open')">
-  <a href="/v2">HOME</a>
-  <a href="/v2/work">WORK</a>
-  <a href="/v2/about">ABOUT</a>
-  <a href="/v2/contact">CONTACT</a>
+  <a href="/">HOME</a>
+  <a href="/work">WORK</a>
+  <a href="/about">ABOUT</a>
+  <a href="/contact">CONTACT</a>
 </div>
 
 <div id="mq-admin-bar" style="display:none">
@@ -970,10 +970,12 @@ def build_common_runtime_js(page_key, extra_js=""):
     adminBar.style.display = 'flex';
   }}
 
-  var STORAGE_KEY = 'shidy_mq_v2_edits_' + PAGE_KEY + '_' + location.pathname;
+  var storagePrefix = 'shidy_mq_v2_edits_' + PAGE_KEY + '_';
+  var STORAGE_KEY = storagePrefix + location.pathname;
+  var legacyPath = '/v2' + (location.pathname === '/' ? '' : location.pathname);
   var savedState = {{ texts: {{}}, images: {{}}, socials: {{}}, fontSizes: {{}}, links: {{}} }};
   try {{
-    var raw = localStorage.getItem(STORAGE_KEY);
+    var raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(storagePrefix + legacyPath);
     if (raw) {{
       var parsed = JSON.parse(raw);
       savedState.texts = parsed.texts || {{}};
@@ -1832,7 +1834,7 @@ def build_work_page():
     # Main stage anchor
     html = html.replace(
         '<a as="a" class="framer-D4tq9 framer-16v1ena framer-v-16v1ena framer-ph0xho" data-framer-name="Figure-AI" href="./project-details/figure-ai"',
-        '<a id="mq-work-stage" as="a" class="framer-D4tq9 framer-16v1ena framer-v-16v1ena framer-ph0xho" data-framer-name="Figure-AI" href="/v2/project/performance-marketing"'
+        '<a id="mq-work-stage" as="a" class="framer-D4tq9 framer-16v1ena framer-v-16v1ena framer-ph0xho" data-framer-name="Figure-AI" href="/project/performance-marketing"'
     )
 
     # 4 authentic project categories (Performance Marketing, Social Media, Photography, Graphic Design)
@@ -1937,7 +1939,7 @@ def build_work_page():
     var stage = document.getElementById('mq-work-stage');
     if (stage) {
       stage.style.backgroundColor = info.bg;
-      stage.setAttribute('href', '/v2/project/' + info.slug);
+      stage.setAttribute('href', '/project/' + info.slug);
       var bgImgWrap = stage.querySelector('[data-framer-background-image-wrapper="true"]');
       if (bgImgWrap) {
         bgImgWrap.style.opacity = (slotIdx === 0) ? '1' : '0';
@@ -2544,9 +2546,9 @@ def build_project_page():
   setDivText('framer-1ky2vjr', 'footer_year', data.year, false);
 
   /* Update Next Project link if present */
-  document.querySelectorAll('a[href*="project-details"], a[href*="/v2/project/"]').forEach(function(a) {{
+  document.querySelectorAll('a[href*="project-details"], a[href*="/project/"]').forEach(function(a) {{
     if (data.next_slug) {{
-      a.setAttribute('href', '/v2/project/' + data.next_slug);
+      a.setAttribute('href', '/project/' + data.next_slug);
     }}
   }});
 

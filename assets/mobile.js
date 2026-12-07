@@ -1,7 +1,7 @@
 /* ==========================================================================
    Shidy Portfolio v2 — Mobile UX Enhancements
    1. Fullscreen Burger Menu Close Button (✕), Active Link State & Footer
-   2. Work Page (/v2/work) 3D Rolodex Progress Indicator (1 / 4 + Dots)
+   2. Work Page (/work) 3D Rolodex Progress Indicator (1 / 4 + Dots)
    ========================================================================== */
 (function () {
   function initMobileNavOverlay() {
@@ -23,18 +23,13 @@
     }
 
     /* 2. Highlight active route in Mobile Menu */
-    var path = (location.pathname || '/v2').replace(/\/+$/, '') || '/v2';
-    var activeHref = '/v2';
-    if (path.indexOf('/v2/work') === 0 || path.indexOf('/v2/project') === 0) {
-      activeHref = '/v2/work';
-    } else if (path.indexOf('/v2/about') === 0) {
-      activeHref = '/v2/about';
-    } else if (path.indexOf('/v2/contact') === 0) {
-      activeHref = '/v2/contact';
-    }
+    var path = location.pathname.replace(/^\/v2(?=\/|$)/, '').replace(/\/+$/, '') || '/';
+    var activeHref = path.startsWith('/project/') || document.getElementById('mq-work-back-btn')
+      ? '/work'
+      : path;
 
     overlay.querySelectorAll('a[href]').forEach(function (link) {
-      var href = (link.getAttribute('href') || '').replace(/\/+$/, '');
+      var href = (link.getAttribute('href') || '').replace(/\/+$/, '') || '/';
       if (href === activeHref) {
         link.classList.add('mq-nav-active');
       } else {
