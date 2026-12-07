@@ -1,0 +1,794 @@
+/* ==========================================================================
+   Shidy Portfolio v2 — Dedicated Mobile & Responsive Stylesheet
+   Responsive rules for navigation and project detail pages.
+   ========================================================================== */
+
+/* Match the reference desktop frame proportions across viewport heights. */
+@media (min-width: 1440px) {
+  .framer-UEmye .framer-1crw2qg {
+    height: auto;
+    aspect-ratio: 1268 / 930;
+  }
+
+  .framer-UEmye :is(.framer-1ibbx4h, .framer-ge5rh6, .framer-u7uenn, .framer-mtra53) {
+    height: auto;
+    aspect-ratio: 1268 / 558;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. ENHANCED MOBILE MENU OVERLAY (Close Button, Smooth Transition, Active State)
+   -------------------------------------------------------------------------- */
+#mq-mobile-nav-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(8, 8, 12, 0.92) !important;
+  backdrop-filter: blur(32px) !important;
+  -webkit-backdrop-filter: blur(32px) !important;
+  z-index: 99998 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(12px) scale(0.98) !important;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.28s !important;
+}
+
+#mq-mobile-nav-overlay.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+#mq-mobile-nav-close {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top, 0px));
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#mq-mobile-nav-close:active {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(0.95);
+}
+
+#mq-mobile-nav-overlay a {
+  font-family: "Cravelo DEMO Regular", sans-serif !important;
+  font-size: clamp(2rem, 1.2rem + 4vw, 2.5rem) !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+  text-decoration: none !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 10px 28px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+#mq-mobile-nav-overlay a.mq-nav-active {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+#mq-mobile-nav-overlay a.mq-nav-active::before {
+  content: "✦";
+  font-size: 0.55em;
+  color: #f5d4a4;
+}
+
+#mq-mobile-nav-footer {
+  position: absolute;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 20px;
+  right: 20px;
+  text-align: center;
+  font-family: "Neue Montreal Regular", sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.52);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+/* Work Rolodex Indicator Pill (hidden on desktop by default, visible on mobile) */
+#mq-work-rolodex-indicator {
+  display: none;
+}
+
+/* ==========================================================================
+   2. MOBILE VIEWPORT OVERRIDES (< 810px)
+   ========================================================================== */
+@media (max-width: 809.98px) {
+
+  /* --- 2A. Global Fluid Container & Overflow Guard --- */
+  /* IMPORTANT: Do NOT set overflow-x: hidden on html/body/#main or .framer-EPAlv,
+     as CSS spec forces overflow-y: auto and breaks window.scrollY & position: sticky
+     needed by the 3D Rolodex on /v2/work. Use overflow-x: clip on non-sticky page roots. */
+  html,
+  body {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+
+  .framer-TOAIp.framer-64c6nx,
+  .framer-1v8w8.framer-1m1u11x,
+  .framer-sYjML.framer-1ygdymx,
+  .framer-UEmye.framer-l522ew {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Work Page (/v2/work) Root & Sticky Stage — preserve window scroll & sticky 3D stage */
+  .framer-EPAlv.framer-1yi0lrb {
+    display: contents !important;
+    width: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+
+  .framer-EPAlv .framer-1vtuvyo,
+  .framer-EPAlv .framer-k70ane {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .framer-EPAlv .framer-1auh2b4 {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  #mq-work-stage {
+    touch-action: pan-y !important;
+    -webkit-user-drag: none !important;
+    user-select: none !important;
+  }
+
+  /* --- 2B. Margot Bottom Floating Navigation Bar (SHIDY + ☷ Burger) --- */
+  .framer-TOAIp .framer-6ayah0-container,
+  .framer-EPAlv .framer-1mwb4e9-container,
+  .framer-1v8w8 .framer-1ujs483-container,
+  .framer-sYjML .framer-1byvb74-container,
+  .framer-UEmye .framer-1fxcmf8-container {
+    width: min(calc(100vw - 28px), 358px) !important;
+    max-width: calc(100vw - 28px) !important;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 9990 !important;
+  }
+
+  .framer-fUAKU.framer-v-yic5b.framer-1v976mx {
+    width: 100% !important;
+    max-width: 100% !important;
+    background-color: rgba(12, 12, 16, 0.76) !important;
+    backdrop-filter: blur(28px) !important;
+    -webkit-backdrop-filter: blur(28px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 12px !important;
+    padding: 5px 6px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+    box-sizing: border-box !important;
+  }
+
+  .framer-fUAKU.framer-v-yic5b .framer-19fyrhc-container,
+  .framer-fUAKU.framer-v-yic5b .framer-4b8alj-container {
+    min-height: 46px !important;
+  }
+
+  /* --- 2C. Copyright Footer Clean Placement (No Nav Collision) --- */
+  .framer-TOAIp .framer-1tytqa0,
+  .framer-1v8w8 .framer-d587zk,
+  .framer-sYjML .framer-r2wvlg {
+    position: absolute !important;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 14px !important;
+    right: 14px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    pointer-events: none !important;
+    z-index: 10 !important;
+  }
+
+  .framer-TOAIp .framer-rilszi,
+  .framer-1v8w8 .framer-v03xve,
+  .framer-sYjML .framer-h0qhh7 {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    white-space: normal !important;
+    width: 100% !important;
+    text-align: center !important;
+    opacity: 0.72 !important;
+  }
+
+  .framer-TOAIp .framer-rilszi p,
+  .framer-1v8w8 .framer-v03xve p,
+  .framer-sYjML .framer-h0qhh7 p {
+    text-align: center !important;
+    --framer-text-alignment: center !important;
+    font-size: 11.5px !important;
+    --framer-font-size: 11.5px !important;
+  }
+
+  /* Hide bottom-right floating copyright on 3D Work stage (shown in burger menu instead) */
+  .framer-EPAlv .framer-11ofk6i {
+    display: none !important;
+  }
+
+  /* --- 2D. 2x2 Social Media Pill Grid (Home About Section & Contact) --- */
+  .framer-TOAIp .framer-1o8ca5j,
+  .framer-sYjML .framer-1buk9mx,
+  .framer-1o8ca5j,
+  .framer-1buk9mx,
+  .framer-wmyug2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: min-content !important;
+    max-height: none !important;
+    padding: 2px 0 !important;
+    margin: 4px auto !important;
+    justify-items: stretch !important;
+    align-items: stretch !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  .framer-1o8ca5j > .ssr-variant,
+  .framer-1buk9mx > .ssr-variant,
+  .framer-wmyug2 > .ssr-variant {
+    display: contents !important;
+  }
+
+  .framer-TOAIp .framer-1o8ca5j .mq-social-pill,
+  .framer-sYjML .framer-1buk9mx .mq-social-pill,
+  .framer-1o8ca5j .mq-social-pill,
+  .framer-1buk9mx .mq-social-pill,
+  .framer-wmyug2 .mq-social-pill {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .framer-TOAIp .framer-1o8ca5j .mq-social-pill a.framer-pHCpY,
+  .framer-sYjML .framer-1buk9mx .mq-social-pill a.framer-pHCpY,
+  .framer-1o8ca5j .mq-social-pill a,
+  .framer-1buk9mx .mq-social-pill a,
+  .framer-wmyug2 .mq-social-pill a {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 42px !important;
+    padding: 10px 12px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    background-color: rgba(0, 0, 0, 0.28) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  .framer-1o8ca5j .mq-social-pill .framer-rcjdxu,
+  .framer-1buk9mx .mq-social-pill .framer-rcjdxu,
+  .framer-wmyug2 .mq-social-pill .framer-rcjdxu {
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  /* --- 2E. HOMEPAGE (/v2) Mobile Layout --- */
+  .framer-TOAIp .framer-1syy4ow {
+    min-height: 100dvh !important;
+    height: auto !important;
+    padding: 14px 14px calc(118px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 12px !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+    overflow-x: clip !important;
+  }
+
+  /* Top Hero Card (PORTFOLIO + Cutout Silhouette) — keep Framer original image proportions */
+  .framer-TOAIp .framer-7oe0l3 {
+    width: 100% !important;
+    min-height: 440px !important;
+  }
+
+  .framer-TOAIp .framer-1hdwd6u {
+    width: 100% !important;
+    z-index: 1 !important;
+  }
+
+  .framer-TOAIp .framer-1hdwd6u p {
+    font-size: clamp(2.75rem, 0.9rem + 12.5vw, 4.25rem) !important;
+    --framer-font-size: clamp(2.75rem, 0.9rem + 12.5vw, 4.25rem) !important;
+    line-height: 1.02 !important;
+    text-align: center !important;
+    --framer-text-alignment: center !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  /* Bottom Bio, Socials & Name Card (data-framer-name="About Section") */
+  .framer-TOAIp .framer-1wk8wfy {
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: min-content !important;
+    max-height: none !important;
+    padding: 24px 16px 28px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+  }
+
+  /* Override Framer's flex-flow: column wrap & height: 1px so Social Media never wraps/clips */
+  .framer-TOAIp .framer-1exd824 {
+    display: flex !important;
+    flex-flow: column nowrap !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    flex: none !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 20px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: min-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .framer-TOAIp .framer-13rxgx0 {
+    display: flex !important;
+    flex-flow: column nowrap !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: min-content !important;
+    max-height: none !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    overflow: visible !important;
+  }
+
+  .framer-TOAIp .framer-1msb1te {
+    width: 100% !important;
+    max-width: 325px !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .framer-TOAIp .framer-1ur66mr {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    text-align: center !important;
+  }
+
+  .framer-TOAIp .framer-1ur66mr p {
+    text-align: center !important;
+    --framer-text-alignment: center !important;
+  }
+
+  .framer-TOAIp .framer-1msb1te p {
+    text-align: center !important;
+    --framer-text-alignment: center !important;
+    font-size: clamp(0.95rem, 0.8rem + 0.9vw, 1.1rem) !important;
+    --framer-font-size: clamp(0.95rem, 0.8rem + 0.9vw, 1.1rem) !important;
+    line-height: 1.45 !important;
+  }
+
+  .framer-TOAIp .framer-1px1lqw {
+    width: 100% !important;
+    padding-top: 12px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+
+  /* --- 2F. WORK PAGE (/v2/work) — 3D Rolodex Mobile Tuning (Preserve Original Card Image Size) --- */
+  .framer-EPAlv .framer-1pkji1h,
+  .framer-EPAlv .framer-co8cat,
+  .framer-EPAlv .framer-12frvba,
+  .framer-EPAlv .framer-n5ia0u {
+    height: 56dvh !important;
+  }
+
+  /* Fluid Category Title over 3D Card */
+  .framer-D4tq9 .framer-y3ketf {
+    width: 92vw !important;
+    max-width: 92vw !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    padding: 0 8px !important;
+    box-sizing: border-box !important;
+    pointer-events: none !important;
+  }
+
+  .framer-D4tq9 .framer-y3ketf p {
+    font-size: clamp(1.75rem, 0.85rem + 5vw, 2.45rem) !important;
+    --framer-font-size: clamp(1.75rem, 0.85rem + 5vw, 2.45rem) !important;
+    line-height: 1.14 !important;
+    text-align: center !important;
+    --framer-text-alignment: center !important;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65) !important;
+  }
+
+  /* "Click to Explore" Pill cleanly below the 3D Card */
+  .framer-D4tq9 .framer-1nz7vgs {
+    top: calc(50% + 160px) !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: rgba(10, 10, 14, 0.56) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    padding: 7px 18px !important;
+    border-radius: 999px !important;
+  }
+
+  /* Mobile Rolodex Progress Indicator (1 / 4 + Dots + Swipe Hint) */
+  #mq-work-rolodex-indicator {
+    position: fixed;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9980;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(12, 12, 16, 0.62);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: "Neue Montreal Regular", sans-serif;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.88);
+    letter-spacing: 0.04em;
+    user-select: none;
+  }
+
+  #mq-work-rolodex-indicator .mq-rolodex-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #mq-work-rolodex-indicator .mq-rolodex-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.32);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  #mq-work-rolodex-indicator .mq-rolodex-dot.active {
+    width: 18px;
+    background: #ffffff;
+  }
+
+  /* --- 2G. ABOUT PAGE (/v2/about) — Proportional Bento Grid --- */
+  .framer-1v8w8 .framer-5jov68 {
+    min-height: 100dvh !important;
+    height: auto !important;
+    padding: 14px 14px calc(118px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 12px !important;
+    overflow: visible !important;
+  }
+
+  .framer-1v8w8 .framer-8uuplm,
+  .framer-1v8w8 .framer-yz9tf3,
+  .framer-1v8w8 .framer-1w1ud9s {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  /* Experience 4+ & Weather Report cards */
+  .framer-1v8w8 .framer-1dv29j4,
+  .framer-1v8w8 .framer-s9dffp {
+    height: auto !important;
+    min-height: 165px !important;
+    padding: 22px 16px !important;
+    gap: 18px !important;
+  }
+
+  /* Services Card (remove excessive 394px fixed height & unclip SOCIAL ✪ / DESIGN ✦ PHOTO pills) */
+  .framer-1v8w8 .framer-zi9wux {
+    height: auto !important;
+    min-height: 220px !important;
+    padding: 22px 14px !important;
+    gap: 18px !important;
+    overflow: visible !important;
+  }
+
+  .framer-1v8w8 .framer-o4zll0 {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    gap: 10px !important;
+    overflow: visible !important;
+  }
+
+  .framer-1v8w8 .framer-1ioeqbo,
+  .framer-1v8w8 .framer-p7u57m {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    overflow: visible !important;
+  }
+
+  .framer-1v8w8 .framer-1qafr6s,
+  .framer-1v8w8 .framer-tw953c,
+  .framer-1v8w8 .framer-1hnqipq,
+  .framer-1v8w8 .framer-kwwttz {
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 10px 16px !important;
+    overflow: visible !important;
+    flex-shrink: 0 !important;
+  }
+
+  .framer-1v8w8 .framer-1p4rgh3 {
+    width: calc(100% - 32px) !important;
+    max-width: 320px !important;
+  }
+
+  /* Stacks ❤︎ Tools Marquee Card (remove excessive 147px top/bottom padding) */
+  .framer-1v8w8 .framer-8oh2nu {
+    height: auto !important;
+    min-height: 210px !important;
+    padding: 42px 0 !important;
+  }
+
+  /* Work Experience Card (content-driven height instead of 492px!) */
+  .framer-1v8w8 .framer-1ylxbs7 {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 280px !important;
+    max-height: none !important;
+    flex: none !important;
+    padding: 28px 16px 22px !important;
+    gap: 20px !important;
+    justify-content: space-between !important;
+  }
+
+  .framer-1v8w8 .framer-1ylxbs7 .framer-1o3juo6 {
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 16px !important;
+  }
+
+  /* --- 2H. CONTACT PAGE (/v2/contact) — Unconstrained Height & Photo Card --- */
+  .framer-sYjML.framer-1ygdymx {
+    height: auto !important;
+    min-height: 100dvh !important;
+  }
+
+  .framer-sYjML .framer-kwnmf7 {
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    padding: 14px 14px calc(118px + env(safe-area-inset-bottom, 0px)) !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+  }
+
+  .framer-sYjML .framer-1cixnsh {
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: min-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .framer-sYjML .framer-13nrehe {
+    flex: none !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 26px 16px 18px !important;
+    gap: 22px !important;
+    overflow: visible !important;
+  }
+
+  .framer-sYjML .framer-u2hz8c {
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: 22px !important;
+  }
+
+  .framer-sYjML .framer-1e0t9tn {
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  /* Contact Portrait Card + 2x2 Social Media Grid — keep original proportions */
+  .framer-sYjML .framer-xri6hp {
+    width: 100% !important;
+    min-height: 360px !important;
+    padding: 16px !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  /* --- 2I. PROJECT DETAIL PAGE (/v2/project/:slug) — Keep Original Image Proportions --- */
+  .framer-UEmye.framer-l522ew {
+    gap: 24px !important;
+  }
+
+  .framer-UEmye .framer-pjnein {
+    padding: 68px 14px calc(116px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 12px !important;
+  }
+
+  /* Project Intro & Details White Cards */
+  .framer-UEmye .framer-1jpt73i,
+  .framer-UEmye .framer-1deg6hj {
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 28px 20px !important;
+    gap: 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  .framer-UEmye .framer-1pje7xa {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .framer-UEmye .framer-1pje7xa p {
+    font-size: clamp(1.65rem, 0.85rem + 4.5vw, 2.35rem) !important;
+    --framer-font-size: clamp(1.65rem, 0.85rem + 4.5vw, 2.35rem) !important;
+    line-height: 1.16 !important;
+    text-align: center !important;
+    --framer-text-alignment: center !important;
+  }
+
+  .framer-UEmye .framer-1vl3u0n,
+  .framer-UEmye .framer-5tvt6s {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #mq-work-back-btn {
+    top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+    left: 14px !important;
+    padding: 8px 14px 8px 11px !important;
+    font-size: 12px !important;
+  }
+
+  /* --- 2J. Local Content Editor Toolbar on Mobile --- */
+  #mq-admin-bar {
+    top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+    right: 10px !important;
+    left: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    padding: 6px 10px !important;
+    gap: 6px !important;
+  }
+
+  #mq-text-toolbar {
+    top: calc(60px + env(safe-area-inset-top, 0px)) !important;
+    right: 10px !important;
+    left: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+}
+
+/* ==========================================================================
+   3. TABLET / INTERMEDIATE BREAKPOINT SAFETY (810px – 1439.98px)
+   Prevents Social Media pills inside About Section (.framer-1wk8wfy) and
+   Service pills inside About Page (.framer-zi9wux) from clipping when resizing.
+   ========================================================================== */
+@media (min-width: 810px) and (max-width: 1439.98px) {
+  .framer-TOAIp .framer-1wk8wfy,
+  .framer-TOAIp .framer-1exd824,
+  .framer-TOAIp .framer-13rxgx0 {
+    height: auto !important;
+    min-height: min-content !important;
+    overflow: visible !important;
+  }
+
+  .framer-TOAIp .framer-1exd824 {
+    flex-wrap: nowrap !important;
+  }
+
+  .framer-TOAIp .framer-1o8ca5j,
+  .framer-sYjML .framer-1buk9mx {
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .framer-TOAIp .framer-1o8ca5j {
+    justify-content: flex-start !important;
+  }
+
+  .framer-sYjML .framer-1buk9mx {
+    justify-content: center !important;
+  }
+
+  .framer-1v8w8 .framer-o4zll0,
+  .framer-1v8w8 .framer-1ioeqbo,
+  .framer-1v8w8 .framer-p7u57m {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    overflow: visible !important;
+  }
+}

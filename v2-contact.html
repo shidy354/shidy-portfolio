@@ -10,7 +10,7 @@
 	<!-- Start of headStart -->
     
     <!-- End of headStart -->
-	<meta name="viewport" content="width=device-width">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	<meta name="generator" content="Framer ca8ceca">
 	<title>Contact — Shidy Nur Kholish Portfolio</title>
     <meta name="description" content="Shidy Nur Kholish — Digital Marketing &amp; Creative Specialist Portfolio">
@@ -349,33 +349,210 @@
 /* 1. Margot Character Blur-to-Sharp Entrance Animation */
 @keyframes mqCharBlurIn {
   0% {
-    opacity: 0.001;
-    filter: blur(10px);
-    transform: translateX(0px) translateY(10px) scale(1);
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(14px) scale(0.96);
   }
   100% {
     opacity: 1;
     filter: blur(0px);
-    transform: translateX(0px) translateY(0px) scale(1);
+    transform: translateY(0px) scale(1);
   }
 }
-span[style*="filter:blur(10px)"] {
-  animation: mqCharBlurIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
-  animation-delay: var(--char-delay, 0.12s) !important;
+.mq-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(14px) scale(0.96);
+  animation-name: mqCharBlurIn;
+  animation-duration: 0.85s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+  animation-delay: var(--char-delay, 0.06s);
+  will-change: transform, opacity, filter;
 }
 
 /* 2. Margot Social Pill & Hero Cutout Entrance Animations */
 @keyframes mqSlideUpIn {
-  0% { opacity: 0.001; transform: translateY(150px); }
+  0% { opacity: 0; transform: translateY(40px); }
   100% { opacity: 1; transform: translateY(0px); }
 }
-.framer-ghsfw8-container,
-.framer-hmwfw8-container,
-.framer-1akmqwa-container,
-.framer-1ke14l0-container,
-.framer-hgwzc3-container,
-.framer-maaoc4-container {
-  animation: mqSlideUpIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards !important;
+.framer-wmyug2,
+.framer-1o8ca5j,
+.framer-1buk9mx,
+.framer-1396ljl {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  width: max-content !important;
+  max-width: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  gap: 10px !important;
+  z-index: 25 !important;
+}
+.mq-social-pill {
+  position: relative;
+  user-select: none;
+  flex-shrink: 0 !important;
+  opacity: 0;
+  animation: mqSlideUpIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.mq-social-pill[data-mq-social-id="instagram"], .mq-social-pill:nth-child(1) { animation-delay: 0.15s !important; }
+.mq-social-pill[data-mq-social-id="linkedin"], .mq-social-pill:nth-child(2)  { animation-delay: 0.28s !important; }
+.mq-social-pill[data-mq-social-id="threads"], .mq-social-pill:nth-child(3)   { animation-delay: 0.41s !important; }
+.mq-social-pill[data-mq-social-id="tiktok"], .mq-social-pill:nth-child(4)    { animation-delay: 0.54s !important; }
+
+.mq-social-pill a {
+  padding: 8px 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease !important;
+}
+.mq-social-pill a:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  transform: translateY(-2px);
+}
+.mq-social-pill a {
+  padding: 8px 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+body.mq-social-move-on .mq-social-pill {
+  outline: 1.5px dashed #f59e0b !important;
+  border-radius: 32px;
+  cursor: move !important;
+  z-index: 9999 !important;
+}
+body.mq-social-move-on .mq-social-pill a {
+  pointer-events: none !important;
+}
+
+/* 2b. Prevent Footer & Social Media Clipping */
+.framer-1frrwb0,
+.framer-13rxgx0,
+.framer-169227i,
+.framer-1exd824 {
+  overflow: visible !important;
+}
+.framer-1tytqa0,
+.framer-11ofk6i,
+.framer-d587zk,
+.framer-r2wvlg {
+  width: max-content !important;
+  min-width: 250px !important;
+  overflow: visible !important;
+}
+.framer-rilszi,
+.framer-3eh6b2,
+.framer-v03xve,
+.framer-h0qhh7 {
+  white-space: pre !important;
+  width: max-content !important;
+  overflow: visible !important;
+}
+
+/* About & Contact & Project text containers: auto height and visible overflow without clipping */
+[data-framer-component-type="RichTextContainer"],
+p.framer-text,
+div.framer-text,
+span.framer-text,
+.framer-s438rz,
+.framer-1gc1v6m,
+.framer-1p4rgh3,
+.framer-19hp158,
+.framer-1bf7ki5,
+.framer-5myopn,
+.framer-183mx8g,
+.framer-10me882,
+.framer-3qvprk,
+.framer-6g5nmi,
+.framer-18swahu,
+.framer-zz2501,
+.framer-1e0t9tn,
+.framer-h0eon5,
+.framer-rza5ln {
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+}
+.framer-rza5ln {
+  min-height: 42px !important;
+  padding: 10px 14px !important;
+}
+
+body.mq-edit-text-on [data-framer-component-type="RichTextContainer"],
+body.mq-edit-text-on p.framer-text,
+body.mq-edit-text-on h1,
+body.mq-edit-text-on h2,
+body.mq-edit-text-on h3 {
+  outline: 1.5px dashed rgba(34, 197, 94, 0.6) !important;
+  cursor: text !important;
+}
+body.mq-edit-text-on .mq-char,
+body.mq-edit-text-on p.framer-text span {
+  white-space: pre-wrap !important;
+  display: inline !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* Back Button for Project Section */
+#mq-work-back-btn {
+  position: fixed;
+  top: 86px;
+  left: 36px;
+  z-index: 99990;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px 9px 14px;
+  border-radius: 999px;
+  background: rgba(15, 15, 20, 0.58);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-family: "Neue Montreal Regular", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+#mq-work-back-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateX(-3px);
+}
+#mq-work-back-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+@media (max-width: 809px) {
+  #mq-work-back-btn {
+    top: 74px;
+    left: 18px;
+    padding: 7px 14px 7px 11px;
+    font-size: 12px;
+  }
 }
 
 @keyframes mqCutoutAppear {
@@ -383,7 +560,11 @@ span[style*="filter:blur(10px)"] {
   100% { opacity: 1; transform: translateX(-50%) scale(1); }
 }
 .framer-8u1f8n {
-  animation: mqCutoutAppear 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards !important;
+  animation-name: mqCutoutAppear;
+  animation-duration: 1.15s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-delay: 0.1s;
+  animation-fill-mode: forwards;
   pointer-events: none;
 }
 
@@ -409,16 +590,26 @@ span[style*="filter:blur(10px)"] {
   animation: mqTickerLeft 16s linear infinite !important;
 }
 
-/* 4. Smooth 3D Rolodex Transitions on /v2/work */
-#mq-work-stage {
-  transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+/* 4. Smooth Entrance Animation for Page Sections */
+@keyframes mqFadeSlideIn {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0px); }
 }
-.framer-1c9ddo > div > div {
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+.framer-1w1ud9s,
+.framer-1p80z27,
+.framer-10o5h6g {
+  animation: mqFadeSlideIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* 5. Mobile Phone Burger Drawer */
+/* 5. Smooth 3D Rolodex Transitions on /v2/work */
+#mq-work-stage {
+  transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.framer-1c9ddo > div > div {
+  will-change: transform, opacity;
+}
+
+/* 6. Mobile Phone Burger Drawer */
 #mq-mobile-nav-overlay {
   position: fixed;
   inset: 0;
@@ -444,57 +635,251 @@ span[style*="filter:blur(10px)"] {
   letter-spacing: 0.04em;
 }
 
-/* 6. Local Content Editor Toolbar (for User to fill in content easily) */
+/* 7. Local Content Editor Toolbar (Top-Right Docked) */
 #mq-admin-bar {
   position: fixed;
-  top: 14px;
-  right: 14px;
-  z-index: 100000;
-  display: flex;
+  top: 20px;
+  right: 20px;
+  z-index: 999999;
+  display: none;
   align-items: center;
   gap: 8px;
-  background: rgba(12, 12, 16, 0.85);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-family: "Neue Montreal Regular", sans-serif;
-  font-size: 12px;
+  background: #191919;
   color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+}
+.mq-admin-badge {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0 6px 0 2px;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.03em;
+  user-select: none;
+  font-weight: 600;
 }
 #mq-admin-bar button {
   background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fff;
-  font-family: inherit;
-  font-size: 11px;
-  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 6px 12px;
   border-radius: 999px;
   cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
 }
-#mq-admin-bar button.active {
-  background: #22c55e;
-  border-color: #22c55e;
-  color: #050505;
+#mq-admin-bar button:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+#mq-admin-bar button#mq-btn-edit-img.active {
+  background: #22c55e !important;
+  color: #191919 !important;
+  border-color: #22c55e !important;
+}
+#mq-admin-bar button#mq-btn-edit-text.active {
+  background: #3b82f6 !important;
+  color: #fff !important;
+  border-color: #60a5fa !important;
+}
+#mq-img-helpers {
+  display: none;
+  gap: 6px;
+  align-items: center;
+}
+body.mq-edit-img-on #mq-img-helpers {
+  display: inline-flex !important;
+}
+
+/* Floating Text & Font Size Editor Panel (Docked Below Admin Bar) */
+#mq-text-toolbar {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  z-index: 999999;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  background: #191919;
+  color: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+#mq-text-toolbar.open {
+  display: flex !important;
+}
+.mq-tt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 8px;
+}
+.mq-tt-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #60a5fa;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mq-tt-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  font-size: 15px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1;
+}
+.mq-tt-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.mq-tt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mq-tt-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-weight: 600;
 }
-body.mq-edit-text-on p,
+#mq-tt-textarea {
+  width: 100%;
+  min-height: 68px;
+  max-height: 150px;
+  resize: vertical;
+  background: #111;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+#mq-tt-textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+.mq-tt-size-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mq-tt-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.mq-tt-btn:hover {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+#mq-tt-size-slider {
+  flex: 1;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+#mq-tt-size-input {
+  width: 48px;
+  background: #111;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 5px 6px;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: center;
+}
+#mq-tt-link-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 12px;
+}
+#mq-tt-link-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+#mq-tt-delete-btn {
+  width: 100%;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+#mq-tt-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.5);
+  color: #fff;
+}
+
+/* Image editing & Text Outlines */
+body.mq-edit-img-on img {
+  outline: 2px dashed #22c55e !important;
+  outline-offset: -2px !important;
+  cursor: pointer !important;
+  filter: brightness(0.92);
+  transition: filter 0.2s ease, outline 0.2s ease;
+}
+body.mq-edit-img-on img:hover {
+  filter: brightness(1.05);
+  outline: 3px solid #22c55e !important;
+}
+body.mq-edit-text-on p.framer-text,
 body.mq-edit-text-on h1,
 body.mq-edit-text-on h2,
 body.mq-edit-text-on h3 {
-  outline: 1px dashed rgba(34, 197, 94, 0.55);
+  outline: 1.5px dashed rgba(59, 130, 246, 0.7) !important;
   cursor: text !important;
 }
-body.mq-edit-img-on img {
-  outline: 2px dashed rgba(59, 130, 246, 0.75);
-  cursor: pointer !important;
-  pointer-events: auto !important;
-}
-body.mq-edit-img-on .framer-8u1f8n {
-  pointer-events: auto !important;
+.mq-text-selected {
+  outline: 2px solid #3b82f6 !important;
+  background: rgba(59, 130, 246, 0.15) !important;
 }
 </style>
 
+<link id="mq-mobile-stylesheet" rel="stylesheet" href="/assets/mobile.css">
+<script id="mq-server-text-edits" type="application/json">{"about_p_18": {"text": "Stacks Tools", "fontSize": "", "href": null}, "home_p_22": {"text": "shidy nur kholish", "fontSize": "", "href": null}, "project_proj_performance-marketing_year": {"text": "", "fontSize": "", "href": null}, "project_p_0": {"text": "", "fontSize": "", "href": null}, "project_proj_social-media-marketing_year": {"text": "", "fontSize": "", "href": null}, "project_proj_social-media-marketing_client": {"text": "Urban Group Indonesia (Mandatory, Mooiz, MS Kids) & Serenity Eco Guesthouse & Yoga", "fontSize": "", "href": null}, "project_proj_photography_year": {"text": "", "fontSize": "", "href": null}, "project_proj_graphic-design_year": {"text": "", "fontSize": "", "href": null}, "project_proj_graphic-design_client": {"text": "Serenity Eco Guesthouse, Urban Group  (Mandatory, Mskids)", "fontSize": "", "href": null}, "about_p_34": {"text": "Freelance", "fontSize": "", "href": null}, "contact_social_label_instagram": {"text": "Instagram", "fontSize": "", "href": "https://www.instagram.com/shidynur/"}, "contact_social_label_linkedin": {"text": "LinkedIn", "fontSize": "", "href": "https://www.linkedin.com/in/shidy-nur-kholish-65ab343bb/"}, "contact_social_label_threads": {"text": "Threads", "fontSize": "", "href": "https://www.threads.com/@shidynur"}, "contact_social_label_tiktok": {"text": "TikTok", "fontSize": "", "href": "https://www.tiktok.com/@shidy364?lang=en"}}</script>
+<script id="mq-server-uploads" type="application/json">{"about-portrait": "/assets/uploads/about-portrait.jpg", "partner-logo-1": "/assets/uploads/partner-logo-1.png", "partner-logo-2": "/assets/uploads/partner-logo-2.png", "partner-logo-3": "/assets/uploads/partner-logo-3.png", "partner-logo-4": "/assets/uploads/partner-logo-4.png", "partner-logo-5": "/assets/uploads/partner-logo-5.png", "partner-logo-6": "/assets/uploads/partner-logo-6.png", "partner-logo-7": "/assets/uploads/partner-logo-7.png", "partner-logo-8": "/assets/uploads/partner-logo-8.png", "project-1-thumb": "/assets/uploads/project-1-thumb.jpg", "project-2-thumb": "/assets/uploads/project-2-thumb.jpg", "project-4-thumb": "/assets/uploads/project-4-thumb.jpg", "project-overlay-logo-1": "/assets/uploads/project-overlay-logo-1.webp", "project-overlay-logo-2": "/assets/uploads/project-overlay-logo-2.png", "project-overlay-logo-3": "/assets/uploads/project-overlay-logo-3.png", "project-overlay-logo-4": "/assets/uploads/project-overlay-logo-4.png", "project-3-thumb": "/assets/uploads/project-3-thumb.jpg", "project-overlay-logo-5": "/assets/uploads/project-overlay-logo-5.png", "cert-preview-1": "/assets/uploads/cert-preview-1.jpg", "cert-preview-2": "/assets/uploads/cert-preview-2.jpg", "cert-preview-5": "/assets/uploads/cert-preview-5.jpg", "cert-preview-4": "/assets/uploads/cert-preview-4.jpg", "cert-preview-3": "/assets/uploads/cert-preview-3.jpg", "project-5-thumb": "/assets/uploads/project-5-thumb.jpg", "contact-photo": "/assets/uploads/contact_contact-photo.jpg", "hero-cutout": "/assets/uploads/hero-cutout.png"}</script>
 </head>
 <body>
 	
@@ -502,7 +887,7 @@ body.mq-edit-img-on .framer-8u1f8n {
     
     <!-- End of bodyStart -->
 	
-	<div id="main" data-framer-hydrate-v2="{&quot;routeId&quot;:&quot;WjbhT4zS2&quot;,&quot;localeId&quot;:&quot;default&quot;,&quot;breakpoints&quot;:[{&quot;hash&quot;:&quot;1ygdymx&quot;,&quot;mediaQuery&quot;:&quot;(min-width: 1440px)&quot;},{&quot;hash&quot;:&quot;b81tmo&quot;,&quot;mediaQuery&quot;:&quot;(min-width: 810px) and (max-width: 1439.98px)&quot;},{&quot;hash&quot;:&quot;jzfapi&quot;,&quot;mediaQuery&quot;:&quot;(max-width: 809.98px)&quot;},{&quot;hash&quot;:&quot;78sp8q&quot;}]}" data-framer-ssr-released-at="2026-05-27T15:32:42.844Z" data-framer-page-optimized-at="2026-05-31T16:03:43.674Z" data-framer-generated-page><!--$--><style data-framer-html-style>:root body { background: rgb(255, 255, 255); }</style><div class="framer-0AHKa framer-78sp8q" data-layout-template="true" style="min-height:100vh;width:auto"><style data-framer-html-style>html body { background: none; }</style><div data-framer-root class="framer-sYjML framer-3uLSa framer-1ygdymx" style="min-height:100vh;width:auto;display:contents"><div class="ssr-variant hidden-jzfapi"><div class="framer-1byvb74-container"><nav class="framer-fUAKU framer-1v976mx framer-v-1v976mx" data-framer-name="Desktop" style="backdrop-filter:blur(54px);background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:blur(54px);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-68k2fa" data-framer-name="Tabs" style="transform:translateY(-50%)"><!--$--><div class="framer-19fyrhc-container" data-framer-name="logo" name="logo"><!--$--><a name="logo" class="framer-CyiYC framer-1m7ejzp framer-v-1m7ejzp framer-dpqjvk" data-border="true" data-framer-name="Primary" data-highlight="true" href="/v2" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase">HOME</p></div></a><!--/$--></div><!--/$--><!--$--><div class="framer-6pg1do-container" data-framer-name="home" name="home"><!--$--><a name="home" class="framer-CyiYC framer-1m7ejzp framer-v-1m7ejzp framer-dpqjvk" data-border="true" data-framer-name="Primary" data-highlight="true" href="/v2/work" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase">Work</p></div></a><!--/$--></div><!--/$--><!--$--><div class="framer-18407mb-container" data-framer-name="about" name="about"><!--$--><a name="about" class="framer-CyiYC framer-1m7ejzp framer-v-1m7ejzp framer-dpqjvk" data-border="true" data-framer-name="Primary" data-highlight="true" href="/v2/about" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase">about</p></div></a><!--/$--></div><!--/$--><!--$--><div class="framer-4b8alj-container" data-framer-name="burger" name="burger"><!--$--><a name="burger" class="framer-CyiYC framer-1m7ejzp framer-v-1m7ejzp framer-dpqjvk" data-border="true" data-framer-name="Primary" data-highlight="true" href="/v2/contact" data-framer-page-link-current="true" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase">Contact</p></div></a><!--/$--></div><!--/$--></div></nav></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-1byvb74-container"><nav class="framer-fUAKU framer-1v976mx framer-v-yic5b" data-framer-name="Phone" style="backdrop-filter:blur(54px);background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:blur(54px);width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-68k2fa" data-framer-name="Tabs"><!--$--><div class="framer-19fyrhc-container" data-framer-name="logo" name="logo"><!--$--><a name="logo" class="framer-CyiYC framer-1m7ejzp framer-v-5c7cfi framer-dpqjvk" data-border="true" data-framer-name="Tab" data-highlight="true" href="/v2" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO0NyYXZlbG8gREVNTyBSZWd1bGFy;--framer-font-family:&quot;Cravelo DEMO Regular&quot;, &quot;Cravelo DEMO Regular Placeholder&quot;, sans-serif;--framer-font-size:28px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase">shidy</p></div></a><!--/$--></div><!--/$--><!--$--><div class="framer-4b8alj-container" data-framer-name="burger" name="burger"><!--$--><a name="burger" class="framer-CyiYC framer-1m7ejzp framer-v-1ww0pch framer-dpqjvk" data-border="true" data-framer-name="hamburger menu" data-highlight="true" tabindex="0" style="--border-bottom-width:1px;--border-color:rgb(255, 255, 255);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgb(255, 255, 255);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div data-framer-component-type="SVG" data-framer-name="Menu" parentsize="0" _constraints="[object Object]" rotation="0" shadows class="framer-9dym8j" aria-hidden="true" style="image-rendering:pixelated;flex-shrink:0;fill:black;color:black"><div class="svgContainer" style="width:100%;height:100%;aspect-ratio:inherit"><svg style="width:100%;height:100%;" viewBox="0 0 24 24"><use href="#svg1862362386_428"/></svg></div></div></a><!--/$--></div><!--/$--></div></nav></div></div><header as="header" class="framer-kwnmf7" data-framer-name="contact section"><div style="position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true"><img decoding="async" width="2172" height="1206" sizes="(min-width: 1440px) 100vw, (min-width: 810px) and (max-width: 1439.98px) 100vw, (max-width: 809.98px) 100vw" srcset="https://framerusercontent.com/images/yVaP7Gvi5kiXe2nrqUCEJVpdr7A.png?scale-down-to=512&amp;width=2172&amp;height=1206 512w,https://framerusercontent.com/images/yVaP7Gvi5kiXe2nrqUCEJVpdr7A.png?scale-down-to=1024&amp;width=2172&amp;height=1206 1024w,https://framerusercontent.com/images/yVaP7Gvi5kiXe2nrqUCEJVpdr7A.png?scale-down-to=2048&amp;width=2172&amp;height=1206 2048w,https://framerusercontent.com/images/yVaP7Gvi5kiXe2nrqUCEJVpdr7A.png?width=2172&amp;height=1206 2172w" src="https://framerusercontent.com/images/yVaP7Gvi5kiXe2nrqUCEJVpdr7A.png?width=2172&amp;height=1206" alt style="display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"></div><div class="framer-1cixnsh" data-framer-name="Form stack"><div class="framer-13nrehe" data-border="true" data-framer-name="Stack"><div class="framer-u2hz8c" data-framer-name="Form"><div class="framer-rkzgde" data-framer-name="text"><div class="ssr-variant hidden-jzfapi"><div class="framer-uf34t9" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO0NyYXZlbG8gREVNTyBSZWd1bGFy;--framer-font-family:&quot;Cravelo DEMO Regular&quot;, &quot;Cravelo DEMO Regular Placeholder&quot;, sans-serif;--framer-font-size:76px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text"><span style="white-space:nowrap"><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">S</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">A</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">Y</span></span> <span style="white-space:nowrap"><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">H</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">E</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">L</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">L</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">O</span></span></p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-uf34t9" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO0NyYXZlbG8gREVNTyBSZWd1bGFy;--framer-font-family:&quot;Cravelo DEMO Regular&quot;, &quot;Cravelo DEMO Regular Placeholder&quot;, sans-serif;--framer-font-size:48px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text"><span style="white-space:nowrap"><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">S</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">A</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">Y</span></span> <span style="white-space:nowrap"><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">H</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">E</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">L</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">L</span><span style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)">O</span></span></p></div></div><div class="framer-1qrcyae"><div class="ssr-variant hidden-jzfapi"><div class="framer-1a2wj50" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text"><!--$--><a class="framer-text framer-styles-preset-wr58vx" data-styles-preset="Ryx7hwagV" href="mailto:shidy354@gmail.com" target="_blank" rel="noopener">shidy354@gmail.com</a><!--/$--></p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-1a2wj50" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text"><!--$--><a class="framer-text framer-styles-preset-wr58vx" data-styles-preset="Ryx7hwagV" href="mailto:shidy354@gmail.com" target="_blank" rel="noopener">shidy354@gmail.com</a><!--/$--></p></div></div><div class="ssr-variant hidden-jzfapi"><div class="framer-2nob8d" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text">✦</p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-2nob8d" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text">✦</p></div></div><div class="ssr-variant hidden-jzfapi"><div class="framer-1sosrfi" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text"><!--$--><a class="framer-text framer-styles-preset-wr58vx" data-styles-preset="Ryx7hwagV" href="https://wa.me/6282221639534" target="_blank" rel="noopener">+6282-22163-9534</a><!--/$--></p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-1sosrfi" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text"><!--$--><a class="framer-text framer-styles-preset-wr58vx" data-styles-preset="Ryx7hwagV" href="https://wa.me/6282221639534" target="_blank" rel="noopener">+6282-22163-9534</a><!--/$--></p></div></div></div></div><form class="framer-1e0t9tn"><label class="framer-h0eon5" data-framer-name="Name"><div class="ssr-variant hidden-jzfapi"><div class="framer-9hlhfl" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-font-weight:500;--framer-text-color:rgb(255, 255, 255)" class="framer-text">Enter Name</p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-9hlhfl" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-size:15px;--framer-font-weight:500;--framer-text-color:rgb(255, 255, 255)" class="framer-text">Enter Name</p></div></div><div class="framer-form-text-input framer-form-input-wrapper framer-rza5ln framer-form-text-input-type"><input type="text" name="Name" placeholder="Your Name" class="framer-form-input framer-form-input-empty" value></div></label><label class="framer-kfn7p2" data-framer-name="mail id"><div class="ssr-variant hidden-jzfapi"><div class="framer-j5txd4" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-font-weight:500;--framer-text-color:rgb(255, 255, 255)" class="framer-text">Enter mail ID</p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-j5txd4" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-weight:500;--framer-text-color:rgb(255, 255, 255)" class="framer-text">Enter mail ID</p></div></div><div class="framer-form-text-input framer-form-input-wrapper framer-s9t6gi"><input type="email" name="Email" placeholder="your@email.com" class="framer-form-input framer-form-input-empty" value></div></label><label class="framer-1fsvzg9" data-framer-name="Message"><div class="ssr-variant hidden-jzfapi"><div class="framer-1jlirr1" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-font-weight:500;--framer-text-color:rgb(255, 255, 255)" class="framer-text">Message</p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-1jlirr1" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-weight:500;--framer-text-color:rgb(255, 255, 255)" class="framer-text">Message</p></div></div><div class="framer-form-text-input framer-form-input-wrapper framer-y5oi2g framer-form-textarea-input-type"><textarea name="Email" placeholder="Hello..." class="framer-form-input"></textarea></div></label><div class="ssr-variant"><div class="framer-4zh31l-container" data-framer-name="form button" name="form button"><button name="form button" type="submit" class="framer-KFE9t framer-1e9kp6j framer-v-1e9kp6j" data-framer-name="Default" data-reset="button" tabindex="0" style="background-color:rgb(255, 255, 255);height:100%;width:100%;border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-top-left-radius:4px;border-top-right-radius:4px;opacity:1"><div class="framer-bnkvv4" data-framer-component-type="RichTextContainer" style="--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-transform:uppercase">Submit</p></div></button></div></div><input type="text" name="website" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="company" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="message" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="subject" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="title" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="description" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="feedback" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="notes" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="details" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="remarks" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value><input type="text" name="comments" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" value></form></div><div class="ssr-variant"><div class="framer-xri6hp" data-framer-name="Image"><div style="position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true"><img decoding="async" width="1262" height="1526" sizes="(min-width: 1440px) calc((min(max(min(100vw, 1200px), 1px), 1268px) - 48px) / 2), (min-width: 810px) and (max-width: 1439.98px) max((min(max(min(100vw - 88px, 1200px), 1px), 1268px) - 72px) / 2, 1px), (max-width: 809.98px) calc(min(max(min(100vw - 32px, 1200px), 1px), 1268px) - 32px)" srcset="https://framerusercontent.com/images/gmgt3uFPgUR0HMEPtrbEqnh8WuA.png?scale-down-to=1024&amp;width=1262&amp;height=1526 846w,https://framerusercontent.com/images/gmgt3uFPgUR0HMEPtrbEqnh8WuA.png?width=1262&amp;height=1526 1262w" src="https://framerusercontent.com/images/gmgt3uFPgUR0HMEPtrbEqnh8WuA.png?width=1262&amp;height=1526" alt="Future things" style="display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"></div><div class="framer-1buk9mx" data-framer-name="social stack"><div class="framer-hgwzc3-container" data-framer-appear-id="hgwzc3" data-framer-name="instagram" name="instagram" style="opacity:0.001;transform:translateY(150px)"><!--$--><a name="instagram" class="framer-pHCpY framer-xgjbml framer-v-xgjbml framer-1v087ce" data-border="true" data-framer-name="Variant 1" href="https://www.instagram.com/shidynk/" target="_blank" rel="noopener" style="--border-bottom-width:1px;--border-color:rgb(255, 255, 255);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;backdrop-filter:none;background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:none;border-bottom-left-radius:32px;border-bottom-right-radius:32px;border-top-left-radius:32px;border-top-right-radius:32px"><div class="framer-rcjdxu" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255))">Instagram</p></div></a><!--/$--></div><div class="framer-maaoc4-container" data-framer-appear-id="maaoc4" data-framer-name="twitter" name="twitter" style="opacity:0.001;transform:translateY(150px)"><!--$--><a name="twitter" class="framer-pHCpY framer-xgjbml framer-v-xgjbml framer-1v087ce" data-border="true" data-framer-name="Variant 1" href="https://www.linkedin.com/in/shidynurkholish/" target="_blank" rel="noopener" style="--border-bottom-width:1px;--border-color:rgb(255, 255, 255);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;backdrop-filter:none;background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:none;border-bottom-left-radius:32px;border-bottom-right-radius:32px;border-top-left-radius:32px;border-top-right-radius:32px"><div class="framer-rcjdxu" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255))">LinkedIn</p></div></a><!--/$--></div></div></div></div></div></div></header><div class="framer-r2wvlg" data-framer-name="text link"><div class="framer-h0qhh7" data-framer-component-type="RichTextContainer" style="transform:translate(-50%, -50%)"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-text-color:rgb(255, 255, 255)" class="framer-text"><a class="framer-text framer-styles-preset-wr58vx" href="/v2"><span style="white-space:nowrap"><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.04s">P</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.07s">o</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.1s">r</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.13s">t</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.16s">f</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.19s">o</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.22s">l</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.25s">i</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.28s">o</span></span> <span style="white-space:nowrap"><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.31s">❤</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.34s">︎</span></span> <span style="white-space:nowrap"><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.37s">S</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.4s">h</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.43s">i</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.46s">d</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.49s">y</span></span> <span style="white-space:nowrap"><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.52s">N</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.55s">u</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.58s">r</span></span> <span style="white-space:nowrap"><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.61s">K</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.64s">h</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.67s">o</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.7s">l</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.73s">i</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.76s">s</span><span class="mq-char" style="display:inline-block;opacity:0.001;filter:blur(10px);transform:translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);--char-delay:0.79s">h</span></span></a></p></div></div></div><div id="overlay"></div><div class="framer-n3387l"></div><div class="framer-1wxzbpq" data-framer-name="Explore"><div class="framer-kvp4xz-container"><!--$--><!--$--><a class="framer-jxkX5 framer-1vzwazs framer-v-1vzwazs framer-ngmfm9" data-framer-name="Variant 1" href="/v2/work" rel="noopener" style="width:100%;border-bottom-left-radius:2px;border-bottom-right-radius:2px;border-top-left-radius:2px;border-top-right-radius:2px"><div class="framer-v3kc9v"><div class="framer-16uie22-container"><video src="https://framerusercontent.com/assets/fJXdbC2BmAgEKvJafta3Kk5SM.mp4" autoplay loop preload="metadata" muted playsinline style="cursor:auto;width:100%;height:100%;border-radius:14px;display:block;object-fit:cover;background-color:rgba(0, 0, 0, 0);object-position:50% 50%"></video></div></div></a><!--/$--><!--/$--></div></div></div><div id="template-overlay"></div><!--/$--></div>
+	<div id="main" data-framer-hydrate-v2="{&quot;routeId&quot;:&quot;WjbhT4zS2&quot;,&quot;localeId&quot;:&quot;default&quot;,&quot;breakpoints&quot;:[{&quot;hash&quot;:&quot;1ygdymx&quot;,&quot;mediaQuery&quot;:&quot;(min-width: 1440px)&quot;},{&quot;hash&quot;:&quot;b81tmo&quot;,&quot;mediaQuery&quot;:&quot;(min-width: 810px) and (max-width: 1439.98px)&quot;},{&quot;hash&quot;:&quot;jzfapi&quot;,&quot;mediaQuery&quot;:&quot;(max-width: 809.98px)&quot;},{&quot;hash&quot;:&quot;78sp8q&quot;}]}" data-framer-ssr-released-at="2026-05-27T15:32:42.844Z" data-framer-page-optimized-at="2026-05-31T16:03:43.674Z" data-framer-generated-page><!--$--><style data-framer-html-style>:root body { background: rgb(255, 255, 255); }</style><div class="framer-0AHKa framer-78sp8q" data-layout-template="true" style="min-height:100vh;width:auto"><style data-framer-html-style>html body { background: none; }</style><div data-framer-root class="framer-sYjML framer-3uLSa framer-1ygdymx" style="min-height:100vh;width:auto;display:contents"><div class="ssr-variant hidden-jzfapi"><div class="framer-1byvb74-container"><nav class="framer-fUAKU framer-1v976mx framer-v-1v976mx" data-framer-name="Desktop" style="backdrop-filter:blur(54px);background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:blur(54px);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-68k2fa" data-framer-name="Tabs" style="transform:translateY(-50%)"><!--$--><div class="framer-19fyrhc-container" data-framer-name="logo" name="logo"><!--$--><a name="logo" class="framer-CyiYC framer-1m7ejzp framer-v-1m7ejzp framer-dpqjvk" data-border="true" data-framer-name="Primary" data-highlight="true" href="/v2" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase" data-mq-text-key="p_0">HOME</p></div></a><!--/$--></div><!--/$--><!--$--><div class="framer-6pg1do-container" data-framer-name="home" name="home"><!--$--><a name="home" class="framer-CyiYC framer-1m7ejzp framer-v-1m7ejzp framer-dpqjvk" data-border="true" data-framer-name="Primary" data-highlight="true" href="/v2/work" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase" data-mq-text-key="p_1">Work</p></div></a><!--/$--></div><!--/$--><!--$--><div class="framer-18407mb-container" data-framer-name="about" name="about"><!--$--><a name="about" class="framer-CyiYC framer-1m7ejzp framer-v-1m7ejzp framer-dpqjvk" data-border="true" data-framer-name="Primary" data-highlight="true" href="/v2/about" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase" data-mq-text-key="p_2">about</p></div></a><!--/$--></div><!--/$--><!--$--><div class="framer-4b8alj-container" data-framer-name="burger" name="burger"><!--$--><a name="burger" class="framer-CyiYC framer-1m7ejzp framer-v-1m7ejzp framer-dpqjvk" data-border="true" data-framer-name="Primary" data-highlight="true" href="/v2/contact" data-framer-page-link-current="true" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase" data-mq-text-key="p_3">Contact</p></div></a><!--/$--></div><!--/$--></div></nav></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-1byvb74-container"><nav class="framer-fUAKU framer-1v976mx framer-v-yic5b" data-framer-name="Phone" style="backdrop-filter:blur(54px);background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:blur(54px);width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-68k2fa" data-framer-name="Tabs"><!--$--><div class="framer-19fyrhc-container" data-framer-name="logo" name="logo"><!--$--><a name="logo" class="framer-CyiYC framer-1m7ejzp framer-v-5c7cfi framer-dpqjvk" data-border="true" data-framer-name="Tab" data-highlight="true" href="/v2" tabindex="0" style="--border-bottom-width:1px;--border-color:rgba(255, 255, 255, 0.14);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgba(255, 255, 255, 0);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div class="framer-1ifuhkd" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" style="--font-selector:Q1VTVE9NO0NyYXZlbG8gREVNTyBSZWd1bGFy;--framer-font-family:&quot;Cravelo DEMO Regular&quot;, &quot;Cravelo DEMO Regular Placeholder&quot;, sans-serif;--framer-font-size:28px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255));--framer-text-transform:uppercase" data-mq-text-key="p_4">shidy</p></div></a><!--/$--></div><!--/$--><!--$--><div class="framer-4b8alj-container" data-framer-name="burger" name="burger"><!--$--><a name="burger" class="framer-CyiYC framer-1m7ejzp framer-v-1ww0pch framer-dpqjvk" data-border="true" data-framer-name="hamburger menu" data-highlight="true" tabindex="0" style="--border-bottom-width:1px;--border-color:rgb(255, 255, 255);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:rgb(255, 255, 255);height:100%;width:100%;border-bottom-left-radius:8px;border-bottom-right-radius:8px;border-top-left-radius:8px;border-top-right-radius:8px"><div data-framer-component-type="SVG" data-framer-name="Menu" parentsize="0" _constraints="[object Object]" rotation="0" shadows class="framer-9dym8j" aria-hidden="true" style="image-rendering:pixelated;flex-shrink:0;fill:black;color:black"><div class="svgContainer" style="width:100%;height:100%;aspect-ratio:inherit"><svg style="width:100%;height:100%;" viewBox="0 0 24 24"><use href="#svg1862362386_428"/></svg></div></div></a><!--/$--></div><!--/$--></div></nav></div></div><header as="header" class="framer-kwnmf7" data-framer-name="contact section"><div style="position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true"><img data-upload-slot="contact-bg" data-default-src="https://framerusercontent.com/images/yVaP7Gvi5kiXe2nrqUCEJVpdr7A.png?width=2172&height=1206" data-mq-img-key="contact_bg" decoding="async" src="https://framerusercontent.com/images/yVaP7Gvi5kiXe2nrqUCEJVpdr7A.png?width=2172&height=1206" alt="Contact Background" style="display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"></div><div class="framer-1cixnsh" data-framer-name="Form stack"><div class="framer-13nrehe" data-border="true" data-framer-name="Stack"><div class="framer-u2hz8c" data-framer-name="Form"><div class="framer-rkzgde" data-framer-name="text"><div class="ssr-variant hidden-jzfapi"><div class="framer-uf34t9" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO0NyYXZlbG8gREVNTyBSZWd1bGFy;--framer-font-family:&quot;Cravelo DEMO Regular&quot;, &quot;Cravelo DEMO Regular Placeholder&quot;, sans-serif;--framer-font-size:76px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text" data-mq-text-key="p_5"><span style="white-space:nowrap"><span class="mq-char">S</span><span class="mq-char">A</span><span class="mq-char">Y</span></span> <span style="white-space:nowrap"><span class="mq-char">H</span><span class="mq-char">E</span><span class="mq-char">L</span><span class="mq-char">L</span><span class="mq-char">O</span></span></p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-uf34t9" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO0NyYXZlbG8gREVNTyBSZWd1bGFy;--framer-font-family:&quot;Cravelo DEMO Regular&quot;, &quot;Cravelo DEMO Regular Placeholder&quot;, sans-serif;--framer-font-size:48px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text" data-mq-text-key="p_6"><span style="white-space:nowrap"><span class="mq-char">S</span><span class="mq-char">A</span><span class="mq-char">Y</span></span> <span style="white-space:nowrap"><span class="mq-char">H</span><span class="mq-char">E</span><span class="mq-char">L</span><span class="mq-char">L</span><span class="mq-char">O</span></span></p></div></div><div class="framer-1qrcyae"><div class="ssr-variant hidden-jzfapi"><div class="framer-1a2wj50" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text" data-mq-text-key="p_7"><!--$--><a class="framer-text framer-styles-preset-wr58vx" data-styles-preset="Ryx7hwagV" href="mailto:shidy354@gmail.com" target="_blank" rel="noopener">shidy354@gmail.com</a><!--/$--></p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-1a2wj50" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text" data-mq-text-key="p_8"><!--$--><a class="framer-text framer-styles-preset-wr58vx" data-styles-preset="Ryx7hwagV" href="mailto:shidy354@gmail.com" target="_blank" rel="noopener">shidy354@gmail.com</a><!--/$--></p></div></div><div class="ssr-variant hidden-jzfapi"><div class="framer-2nob8d" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text" data-mq-text-key="p_9">✦</p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-2nob8d" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text" data-mq-text-key="p_10">✦</p></div></div><div class="ssr-variant hidden-jzfapi"><div class="framer-1sosrfi" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text" data-mq-text-key="p_11"><!--$--><a class="framer-text framer-styles-preset-wr58vx" data-styles-preset="Ryx7hwagV" href="https://wa.me/6282221639534" target="_blank" rel="noopener">+6282-22163-9534</a><!--/$--></p></div></div><div class="ssr-variant hidden-b81tmo hidden-1ygdymx"><div class="framer-1sosrfi" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-alignment:center;--framer-text-color:rgb(255, 255, 255)" class="framer-text" data-mq-text-key="p_12"><!--$--><a class="framer-text framer-styles-preset-wr58vx" data-styles-preset="Ryx7hwagV" href="https://wa.me/6282221639534" target="_blank" rel="noopener">+6282-22163-9534</a><!--/$--></p></div></div></div></div><div class="framer-1e0t9tn" data-framer-name="Personal Information"><label class="framer-h0eon5" data-framer-name="Full Name"><div class="framer-9hlhfl" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-font-weight:500;--framer-text-color:rgba(255, 255, 255, 0.72)" class="framer-text" data-mq-text-key="p_13">Full Name</p></div><div class="framer-form-text-input framer-form-input-wrapper framer-rza5ln framer-form-text-input-type" style="display:flex;align-items:center;padding:0 14px;height:42px;border-radius:4px;background:rgba(187, 187, 187, 0.12);border:1px solid rgba(255, 255, 255, 0.14)"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:rgb(255, 255, 255);margin:0;width:100%" data-mq-text-key="p_14">Shidy Nur Kholish</p></div></label><label class="framer-h0eon5" data-framer-name="Specialization"><div class="framer-9hlhfl" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-font-weight:500;--framer-text-color:rgba(255, 255, 255, 0.72)" class="framer-text" data-mq-text-key="p_15">Specialization</p></div><div class="framer-form-text-input framer-form-input-wrapper framer-rza5ln framer-form-text-input-type" style="display:flex;align-items:center;padding:0 14px;height:42px;border-radius:4px;background:rgba(187, 187, 187, 0.12);border:1px solid rgba(255, 255, 255, 0.14)"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:rgb(255, 255, 255);margin:0;width:100%" data-mq-text-key="p_16">Digital Marketing &amp; Creative Specialist</p></div></label><label class="framer-h0eon5" data-framer-name="Email Address"><div class="framer-9hlhfl" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-font-weight:500;--framer-text-color:rgba(255, 255, 255, 0.72)" class="framer-text" data-mq-text-key="p_17">Email Address</p></div><div class="framer-form-text-input framer-form-input-wrapper framer-rza5ln framer-form-text-input-type" style="display:flex;align-items:center;padding:0 14px;height:42px;border-radius:4px;background:rgba(187, 187, 187, 0.12);border:1px solid rgba(255, 255, 255, 0.14)"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:rgb(255, 255, 255);margin:0;width:100%" data-mq-text-key="p_18">shidy354@gmail.com</p></div></label><label class="framer-h0eon5" data-framer-name="Phone / WhatsApp"><div class="framer-9hlhfl" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-font-weight:500;--framer-text-color:rgba(255, 255, 255, 0.72)" class="framer-text" data-mq-text-key="p_19">Phone / WhatsApp</p></div><div class="framer-form-text-input framer-form-input-wrapper framer-rza5ln framer-form-text-input-type" style="display:flex;align-items:center;padding:0 14px;height:42px;border-radius:4px;background:rgba(187, 187, 187, 0.12);border:1px solid rgba(255, 255, 255, 0.14)"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:rgb(255, 255, 255);margin:0;width:100%" data-mq-text-key="p_20">+62 822-2163-9534</p></div></label><label class="framer-h0eon5" data-framer-name="Location"><div class="framer-9hlhfl" data-framer-component-type="RichTextContainer" style="transform:none"><p style="--font-selector:SW50ZXItTWVkaXVt;--framer-font-family:&quot;Inter&quot;, &quot;Inter Placeholder&quot;, sans-serif;--framer-font-size:12px;--framer-font-weight:500;--framer-text-color:rgba(255, 255, 255, 0.72)" class="framer-text" data-mq-text-key="p_21">Location</p></div><div class="framer-form-text-input framer-form-input-wrapper framer-rza5ln framer-form-text-input-type" style="display:flex;align-items:center;padding:0 14px;height:42px;border-radius:4px;background:rgba(187, 187, 187, 0.12);border:1px solid rgba(255, 255, 255, 0.14)"><p class="framer-text" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:rgb(255, 255, 255);margin:0;width:100%" data-mq-text-key="p_22">Kuta, Bali — Indonesia</p></div></label></div></div><div class="ssr-variant"><div class="framer-xri6hp" data-framer-name="Image"><div style="position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true"><img data-upload-slot="contact-photo" data-default-src="https://framerusercontent.com/images/gmgt3uFPgUR0HMEPtrbEqnh8WuA.png?width=1262&height=1526" data-mq-img-key="contact_photo" decoding="async" src="/assets/uploads/contact_contact-photo.jpg" alt="Shidy Nur Kholish Contact" style="display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"></div><div class="framer-1buk9mx" data-framer-name="social stack"><div class="framer-hgwzc3-container mq-social-pill" data-mq-social-id="instagram" data-framer-name="Instagram" name="Instagram" style="will-change:transform,opacity"><a name="Instagram" class="framer-pHCpY framer-xgjbml framer-v-xgjbml framer-1v087ce" data-border="true" data-framer-name="Variant 1" href="https://www.instagram.com/shidynk/" target="_blank" rel="noopener" style="--border-bottom-width:1px;--border-color:rgb(255, 255, 255);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;backdrop-filter:none;background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:none;border-bottom-left-radius:32px;border-bottom-right-radius:32px;border-top-left-radius:32px;border-top-right-radius:32px"><div class="framer-rcjdxu" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" data-mq-text-key="social_label_instagram" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255))"><span style="white-space:nowrap"><span class="mq-char" style="--char-delay:0.04s">I</span><span class="mq-char" style="--char-delay:0.066s">n</span><span class="mq-char" style="--char-delay:0.092s">s</span><span class="mq-char" style="--char-delay:0.118s">t</span><span class="mq-char" style="--char-delay:0.144s">a</span><span class="mq-char" style="--char-delay:0.17s">g</span><span class="mq-char" style="--char-delay:0.196s">r</span><span class="mq-char" style="--char-delay:0.222s">a</span><span class="mq-char" style="--char-delay:0.248s">m</span></span></p></div></a></div><div class="framer-maaoc4-container mq-social-pill" data-mq-social-id="linkedin" data-framer-name="LinkedIn" name="LinkedIn" style="will-change:transform,opacity"><a name="LinkedIn" class="framer-pHCpY framer-xgjbml framer-v-xgjbml framer-1v087ce" data-border="true" data-framer-name="Variant 1" href="https://www.linkedin.com/in/shidynurkholish/" target="_blank" rel="noopener" style="--border-bottom-width:1px;--border-color:rgb(255, 255, 255);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;backdrop-filter:none;background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:none;border-bottom-left-radius:32px;border-bottom-right-radius:32px;border-top-left-radius:32px;border-top-right-radius:32px"><div class="framer-rcjdxu" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" data-mq-text-key="social_label_linkedin" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255))"><span style="white-space:nowrap"><span class="mq-char" style="--char-delay:0.04s">L</span><span class="mq-char" style="--char-delay:0.066s">i</span><span class="mq-char" style="--char-delay:0.092s">n</span><span class="mq-char" style="--char-delay:0.118s">k</span><span class="mq-char" style="--char-delay:0.144s">e</span><span class="mq-char" style="--char-delay:0.17s">d</span><span class="mq-char" style="--char-delay:0.196s">I</span><span class="mq-char" style="--char-delay:0.222s">n</span></span></p></div></a></div><div class="framer-hgwzc3-container mq-social-pill" data-mq-social-id="threads" data-framer-name="Threads" name="Threads" style="will-change:transform,opacity"><a name="Threads" class="framer-pHCpY framer-xgjbml framer-v-xgjbml framer-1v087ce" data-border="true" data-framer-name="Variant 1" href="https://www.threads.net/@shidynk" target="_blank" rel="noopener" style="--border-bottom-width:1px;--border-color:rgb(255, 255, 255);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;backdrop-filter:none;background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:none;border-bottom-left-radius:32px;border-bottom-right-radius:32px;border-top-left-radius:32px;border-top-right-radius:32px"><div class="framer-rcjdxu" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" data-mq-text-key="social_label_threads" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255))"><span style="white-space:nowrap"><span class="mq-char" style="--char-delay:0.04s">T</span><span class="mq-char" style="--char-delay:0.066s">h</span><span class="mq-char" style="--char-delay:0.092s">r</span><span class="mq-char" style="--char-delay:0.118s">e</span><span class="mq-char" style="--char-delay:0.144s">a</span><span class="mq-char" style="--char-delay:0.17s">d</span><span class="mq-char" style="--char-delay:0.196s">s</span></span></p></div></a></div><div class="framer-maaoc4-container mq-social-pill" data-mq-social-id="tiktok" data-framer-name="TikTok" name="TikTok" style="will-change:transform,opacity"><a name="TikTok" class="framer-pHCpY framer-xgjbml framer-v-xgjbml framer-1v087ce" data-border="true" data-framer-name="Variant 1" href="https://www.tiktok.com/@shidynk" target="_blank" rel="noopener" style="--border-bottom-width:1px;--border-color:rgb(255, 255, 255);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;backdrop-filter:none;background-color:rgba(0, 0, 0, 0);-webkit-backdrop-filter:none;border-bottom-left-radius:32px;border-bottom-right-radius:32px;border-top-left-radius:32px;border-top-right-radius:32px"><div class="framer-rcjdxu" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:rgb(255, 255, 255);--framer-link-text-color:rgb(0, 153, 255);--framer-link-text-decoration:underline;transform:none"><p class="framer-text" data-mq-text-key="social_label_tiktok" style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-font-size:14px;--framer-text-color:var(--extracted-r6o4lv, rgb(255, 255, 255))"><span style="white-space:nowrap"><span class="mq-char" style="--char-delay:0.04s">T</span><span class="mq-char" style="--char-delay:0.066s">i</span><span class="mq-char" style="--char-delay:0.092s">k</span><span class="mq-char" style="--char-delay:0.118s">T</span><span class="mq-char" style="--char-delay:0.144s">o</span><span class="mq-char" style="--char-delay:0.17s">k</span></span></p></div></a></div></div></div></div></div></div></header><div class="framer-r2wvlg" data-framer-name="text link"><div class="framer-h0qhh7" data-framer-component-type="RichTextContainer" style="transform:translate(-50%, -50%)"><p style="--font-selector:Q1VTVE9NO05ldWUgTW9udHJlYWwgUmVndWxhcg==;--framer-font-family:&quot;Neue Montreal Regular&quot;, &quot;Neue Montreal Regular Placeholder&quot;, sans-serif;--framer-text-color:rgb(255, 255, 255)" class="framer-text" data-mq-text-key="p_23">© 2026 Shidy Nur Kholish. All rights reserved</p></div></div></div><div id="overlay"></div><div class="framer-n3387l"></div></div><div id="template-overlay"></div><!--/$--></div>
 	
 	
 	<div id="__framer-badge-container"><!--$--><!--$--><!--$--><a class="framer-6jWyo framer-n0ccwk framer-v-n0ccwk framer-bmpgw8 __framer-badge" data-framer-appear-id="n0ccwk" data-framer-name="Light" data-nosnippet="true" style="will-change:transform;pointer-events:auto;opacity:0.001;transform:translateY(10px)" href="https://www.framer.com" rel="noopener" title="Create a free website with Framer, the website builder loved by startups, designers and agencies."><div class="framer-13yxzio" data-framer-name="Backdrop" style="background-color:rgb(255, 255, 255);border-bottom-left-radius:10px;border-bottom-right-radius:10px;border-top-left-radius:10px;border-top-right-radius:10px;box-shadow:0px 0.6021873017743928px 1.5656869846134214px -1.5px rgba(0, 0, 0, 0.17), 0px 2.288533303243457px 5.950186588432988px -3px rgba(0, 0, 0, 0.14), 0px 10px 26px -4.5px rgba(0, 0, 0, 0.02)"></div><div class="framer-19yaanm" data-framer-name="Content" style="transform:translate(-50%, -50%)"><div class="framer-1kflzx5"><div data-framer-name="Logo" class="framer-hcsc7 framer-e50co" style="--1bd4d3i:rgb(0, 0, 0);--otdjsv:rgb(0, 0, 0);transform:translateX(-50%)"></div></div><!--$--><p style="position:absolute;transform:scale(0.001)">Create a free website with Framer, the website builder loved by startups, designers and agencies.</p><div data-framer-name="Text" class="framer-g7oZR framer-1um7t9d" style="--1bd4d3i:rgb(0, 0, 0);--otdjsv:rgb(0, 0, 0)"></div><!--/$--></div><div class="framer-j4ugry" data-framer-name="Bottom" style="mask:linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(0,0,0,1) 100%) add;-webkit-mask:linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(0,0,0,1) 100%) add;border-bottom-left-radius:11px;border-bottom-right-radius:11px;border-top-left-radius:11px;border-top-right-radius:11px;box-shadow:inset 0px 0px 0px 1px rgb(0, 0, 0);opacity:0.06"></div><div class="framer-jnuwbw" data-framer-name="Border" style="border-bottom-left-radius:11px;border-bottom-right-radius:11px;border-top-left-radius:11px;border-top-right-radius:11px;box-shadow:inset 0px 0px 0px 1px rgb(0, 0, 0);opacity:0.04"></div></a><!--/$--><!--/$--><!--/$--></div>
@@ -525,22 +910,79 @@ body.mq-edit-img-on .framer-8u1f8n {
 </div>
 
 <div id="mq-admin-bar" style="display:none">
-  <span>🔒 Edit Konten:</span>
-  <button type="button" id="mq-btn-edit-text">Edit Teks: OFF</button>
-  <button type="button" id="mq-btn-edit-img">Upload Gambar: OFF</button>
+  <span class="mq-admin-badge" title="Panel ini otomatis tersembunyi untuk pengunjung publik saat website di-deploy">🔒 Admin Local</span>
+  <button type="button" id="mq-btn-edit-img" title="Klik untuk mengganti gambar / background di halaman ini">Upload Gambar: OFF</button>
+  <button type="button" id="mq-btn-edit-text" title="Klik untuk mengedit teks &amp; mengubah ukuran huruf di halaman ini">Edit Text &amp; Ukuran: OFF</button>
+  <div id="mq-img-helpers">
+  </div>
+  <span id="mq-save-status" style="display:none;color:#86efac;padding:0 6px;font-size:11px;font-weight:600">✓ Tersimpan Otomatis</span>
   <input type="file" id="mq-img-input" accept="image/*" style="display:none">
+</div>
+
+<div id="mq-text-toolbar" style="display:none">
+  <div class="mq-tt-header">
+    <span class="mq-tt-title">Edit Text &amp; Ukuran</span>
+    <button type="button" class="mq-tt-close" id="mq-tt-close-btn" title="Tutup Panel">✕</button>
+  </div>
+  <div class="mq-tt-field">
+    <div class="mq-tt-label">
+      <span>Isi Teks (Bisa ketik langsung di halaman atau di sini)</span>
+    </div>
+    <textarea id="mq-tt-textarea" placeholder="Ketik teks di sini..."></textarea>
+  </div>
+  <div class="mq-tt-field">
+    <div class="mq-tt-label">
+      <span>Ukuran Text (Font Size)</span>
+      <button type="button" class="mq-tt-btn" id="mq-tt-reset-size" style="padding:2px 8px;font-size:10px">Reset Ukuran</button>
+    </div>
+    <div class="mq-tt-size-controls">
+      <button type="button" class="mq-tt-btn" id="mq-tt-size-dec" title="Perkecil Teks">A-</button>
+      <input type="range" id="mq-tt-size-slider" min="8" max="180" step="1" value="14">
+      <input type="number" id="mq-tt-size-input" min="8" max="240" value="14" title="Ukuran dalam px">
+      <span style="font-size:11px;color:rgba(255,255,255,0.6)">px</span>
+      <button type="button" class="mq-tt-btn" id="mq-tt-size-inc" title="Perbesar Teks">A+</button>
+    </div>
+  </div>
+  <div class="mq-tt-field">
+    <div class="mq-tt-label"><span>Tautkan Link pada Teks (URL)</span></div>
+    <input type="text" id="mq-tt-link-input" placeholder="https://... atau #bagian">
+    <div style="display:flex;gap:6px;margin-top:6px">
+      <button type="button" class="mq-tt-btn" id="mq-tt-link-save" style="flex:1">Simpan Link</button>
+      <button type="button" class="mq-tt-btn" id="mq-tt-link-remove" style="flex:1">Hapus Link</button>
+    </div>
+  </div>
+  <div class="mq-tt-field">
+    <button type="button" class="mq-tt-btn" id="mq-tt-delete-btn" style="width:100%">🗑 Hapus Teks Ini</button>
+  </div>
 </div>
 
 <script>
 (function() {
   var PAGE_KEY = "contact";
 
+  function makeCharSpansJS(txt) {
+    var words = String(txt || '').split(' ');
+    var cIdx = 0;
+    return words.filter(Boolean).map(function(w) {
+      var chars = '';
+      for (var i = 0; i < w.length; i++) {
+        var d = (0.04 + cIdx * 0.024).toFixed(3);
+        chars += '<span class="mq-char" style="--char-delay:' + d + 's">' + w[i] + '</span>';
+        cIdx++;
+      }
+      return '<span style="white-space:nowrap">' + chars + '</span>';
+    }).join(' ');
+  }
+
   /* Stagger character blur-reveal delays per paragraph */
   document.querySelectorAll('p').forEach(function(p) {
-    var spans = p.querySelectorAll('span[style*="filter:blur(10px)"]');
-    spans.forEach(function(s, idx) {
-      s.style.setProperty('--char-delay', (0.04 + idx * 0.028).toFixed(3) + 's');
-    });
+    var spans = p.querySelectorAll('.mq-char');
+    if (spans.length > 0) {
+      p.setAttribute('data-mq-animated', '1');
+      spans.forEach(function(s, idx) {
+        s.style.setProperty('--char-delay', (0.04 + idx * 0.024).toFixed(3) + 's');
+      });
+    }
   });
 
   /* Mobile Phone Hamburger Menu Toggle */
@@ -557,36 +999,56 @@ body.mq-edit-img-on .framer-8u1f8n {
     ul.innerHTML = ul.innerHTML + ul.innerHTML + ul.innerHTML;
   });
 
-  /* Local Content Editor (Edit Text & Upload Image) */
-  var isLocal = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.search.indexOf('edit=1') !== -1);
+  /* Local Content Editor: Only visible on localhost / 127.0.0.1 */
+  var isLocal = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '0.0.0.0' || location.hostname.startsWith('192.168.') || location.hostname.startsWith('10.') || location.protocol === 'file:');
   var adminBar = document.getElementById('mq-admin-bar');
   if (isLocal && adminBar) {
     adminBar.style.display = 'flex';
   }
 
   var STORAGE_KEY = 'shidy_mq_v2_edits_' + PAGE_KEY + '_' + location.pathname;
-  var savedState = { texts: {}, images: {} };
+  var savedState = { texts: {}, images: {}, socials: {}, fontSizes: {}, links: {} };
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) savedState = JSON.parse(raw);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      savedState.texts = parsed.texts || {};
+      savedState.images = parsed.images || {};
+      savedState.socials = parsed.socials || {};
+      savedState.fontSizes = parsed.fontSizes || {};
+      savedState.links = parsed.links || {};
+    }
   } catch (e) {}
 
-  /* Tag editable elements deterministically */
-  document.querySelectorAll('p.framer-text').forEach(function(p, idx) {
-    var key = 'p_' + idx;
-    p.setAttribute('data-mq-text-key', key);
-    if (savedState.texts && savedState.texts[key] !== undefined) {
-      p.textContent = savedState.texts[key];
+  /* Merge server-embedded text edits & uploads so refresh is always 100% persistent */
+  try {
+    var srvTxtEl = document.getElementById('mq-server-text-edits');
+    if (srvTxtEl && srvTxtEl.textContent) {
+      var srvTexts = JSON.parse(srvTxtEl.textContent);
+      var prefix = PAGE_KEY + '_';
+      Object.keys(srvTexts).forEach(function(fullKey) {
+        if (fullKey.indexOf(prefix) === 0) {
+          var k = fullKey.slice(prefix.length);
+          var item = srvTexts[fullKey];
+          if (item && typeof item === 'object') {
+            if (item.text !== undefined) savedState.texts[k] = item.text;
+            if (item.fontSize) savedState.fontSizes[k] = item.fontSize;
+            if (item.href !== undefined) savedState.links[k] = item.href;
+          }
+        }
+      });
     }
-  });
-  document.querySelectorAll('img').forEach(function(img, idx) {
-    var key = 'img_' + idx;
-    img.setAttribute('data-mq-img-key', key);
-    if (savedState.images && savedState.images[key]) {
-      img.removeAttribute('srcset');
-      img.src = savedState.images[key];
+  } catch (e) {}
+
+  try {
+    var srvUpEl = document.getElementById('mq-server-uploads');
+    if (srvUpEl && srvUpEl.textContent) {
+      var srvUps = JSON.parse(srvUpEl.textContent);
+      Object.keys(srvUps).forEach(function(uk) {
+        if (srvUps[uk]) savedState.images[uk] = srvUps[uk];
+      });
     }
-  });
+  } catch (e) {}
 
   function persistState() {
     try {
@@ -594,52 +1056,643 @@ body.mq-edit-img-on .framer-8u1f8n {
     } catch (e) {}
   }
 
+  /* Auto-clean stale accidental overrides from previous bug */
+  if (savedState.texts && savedState.texts['p_0'] === 'home') {
+    delete savedState.texts['p_0'];
+    if (savedState.fontSizes) delete savedState.fontSizes['p_0'];
+    if (savedState.links) delete savedState.links['p_0'];
+    persistState();
+  }
+  if (PAGE_KEY === 'about') {
+    if (savedState.texts && savedState.texts['p_35'] === '') {
+      delete savedState.texts['p_35'];
+    }
+    persistState();
+  }
+
+  function showSaveIndicator(msg) {
+    var stat = document.getElementById('mq-save-status');
+    if (stat) {
+      stat.textContent = msg || '💾 Tersimpan';
+      stat.style.display = 'inline';
+      clearTimeout(stat._to);
+      stat._to = setTimeout(function() { stat.style.display = 'none'; }, 2500);
+    }
+  }
+
+  function applySavedTextsAndImages() {
+    document.querySelectorAll('p.framer-text').forEach(function(p) {
+      var key = p.getAttribute('data-mq-text-key');
+      if (!key) return;
+      var hasLink = savedState.links && savedState.links[key] !== undefined && savedState.links[key] !== null;
+      var linkUrl = hasLink ? savedState.links[key] : null;
+      var outerA = p.closest('a');
+      var innerA = p.querySelector('a');
+      if (savedState.texts && savedState.texts[key] !== undefined) {
+        var val = savedState.texts[key];
+        var targetHref = (linkUrl !== null) ? linkUrl : (innerA ? innerA.getAttribute('href') : null);
+        if (outerA && outerA !== innerA) {
+          if (targetHref && targetHref !== '#' && targetHref !== 'none' && targetHref !== 'hapus' && targetHref !== 'reset') {
+            outerA.setAttribute('href', targetHref);
+          }
+          if (p.getAttribute('data-mq-animated') === '1' && !editTextOn) {
+            p.innerHTML = makeCharSpansJS(val);
+          } else {
+            p.textContent = val;
+          }
+        } else if (targetHref && targetHref !== '#' && targetHref !== 'none' && targetHref !== 'hapus' && targetHref !== 'reset') {
+          p.innerHTML = '<a href="' + targetHref + '" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">' + val + '</a>';
+        } else if (p.getAttribute('data-mq-animated') === '1' && !editTextOn) {
+          p.innerHTML = makeCharSpansJS(val);
+        } else {
+          p.textContent = val;
+        }
+      } else if (hasLink && linkUrl && linkUrl !== '#' && linkUrl !== 'none' && linkUrl !== 'hapus' && linkUrl !== 'reset') {
+        if (outerA && outerA !== innerA) {
+          outerA.setAttribute('href', linkUrl);
+        } else {
+          var curTxt = p.textContent.trim();
+          p.innerHTML = '<a href="' + linkUrl + '" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">' + curTxt + '</a>';
+        }
+      }
+      if (savedState.fontSizes && savedState.fontSizes[key]) {
+        var fs = String(savedState.fontSizes[key]).trim();
+        if (fs && !fs.endsWith('px')) fs += 'px';
+        p.style.setProperty('font-size', fs, 'important');
+        p.style.setProperty('--framer-font-size', fs, 'important');
+      }
+    });
+
+    document.querySelectorAll('img').forEach(function(img) {
+      var key = img.getAttribute('data-mq-img-key');
+      var slot = img.getAttribute('data-upload-slot');
+      var pageKey = key ? (PAGE_KEY + '_' + key) : '';
+      if (slot && savedState.images && savedState.images[slot]) {
+        img.removeAttribute('srcset');
+        img.src = savedState.images[slot];
+      } else if (pageKey && savedState.images && savedState.images[pageKey]) {
+        img.removeAttribute('srcset');
+        img.src = savedState.images[pageKey];
+      } else if (key && savedState.images && savedState.images[key]) {
+        img.removeAttribute('srcset');
+        img.src = savedState.images[key];
+      }
+    });
+  }
+  applySavedTextsAndImages();
+
+  /* -------------------------------------------------------------
+   * 1. TEXT EDITING: v1-STYLE SIDE PANEL & DIRECT INLINE EDITING
+   * ------------------------------------------------------------- */
   var editTextOn = false;
-  var editImgOn = false;
-  var activeImgTarget = null;
+  var activeTextEl = null;
   var btnText = document.getElementById('mq-btn-edit-text');
-  var btnImg = document.getElementById('mq-btn-edit-img');
-  var fileInput = document.getElementById('mq-img-input');
+  var textToolbar = document.getElementById('mq-text-toolbar');
+  var ttCloseBtn = document.getElementById('mq-tt-close-btn');
+  var ttTextarea = document.getElementById('mq-tt-textarea');
+  var ttResetSize = document.getElementById('mq-tt-reset-size');
+  var ttSizeDec = document.getElementById('mq-tt-size-dec');
+  var ttSizeInc = document.getElementById('mq-tt-size-inc');
+  var ttSizeSlider = document.getElementById('mq-tt-size-slider');
+  var ttSizeInput = document.getElementById('mq-tt-size-input');
+  var ttLinkInput = document.getElementById('mq-tt-link-input');
+  var ttLinkSave = document.getElementById('mq-tt-link-save');
+  var ttLinkRemove = document.getElementById('mq-tt-link-remove');
+  var ttDeleteBtn = document.getElementById('mq-tt-delete-btn');
+  var saveTextTimeout = null;
+
+  function unwrapAnimatedTextForEdit(p) {
+    if (!p) return;
+    var aTag = p.querySelector('a');
+    var plain = p.textContent;
+    if (aTag) {
+      var href = aTag.getAttribute('href') || '#';
+      p.innerHTML = '<a href="' + href + '" target="_blank" rel="noopener">' + plain + '</a>';
+    } else if (p.querySelector('.mq-char')) {
+      p.textContent = plain;
+    }
+  }
+
+  function getElementFontSize(el) {
+    var raw = window.getComputedStyle(el).fontSize;
+    return parseInt(raw, 10) || 14;
+  }
+
+  function selectTextElement(el) {
+    if (!el || !editTextOn) return;
+    if (activeTextEl && activeTextEl !== el) {
+      activeTextEl.classList.remove('mq-text-selected');
+    }
+    activeTextEl = el;
+    activeTextEl.classList.add('mq-text-selected');
+    unwrapAnimatedTextForEdit(activeTextEl);
+
+    if (textToolbar) {
+      textToolbar.classList.add('open');
+      textToolbar.style.display = 'flex';
+    }
+
+    if (ttTextarea) {
+      ttTextarea.value = activeTextEl.textContent;
+    }
+
+    var fs = getElementFontSize(activeTextEl);
+    if (ttSizeSlider) ttSizeSlider.value = Math.min(180, Math.max(8, fs));
+    if (ttSizeInput) ttSizeInput.value = fs;
+
+    var innerA = activeTextEl.querySelector('a');
+    var outerA = activeTextEl.closest('a');
+    var key = activeTextEl.getAttribute('data-mq-text-key');
+    var currentLink = '';
+    if (innerA) currentLink = innerA.getAttribute('href') || '';
+    else if (outerA && outerA !== innerA) currentLink = outerA.getAttribute('href') || '';
+    else if (key && savedState.links && savedState.links[key]) currentLink = savedState.links[key];
+    if (ttLinkInput) ttLinkInput.value = currentLink;
+  }
+
+  function deselectTextElement() {
+    if (activeTextEl) {
+      activeTextEl.classList.remove('mq-text-selected');
+      activeTextEl = null;
+    }
+    if (textToolbar) {
+      textToolbar.classList.remove('open');
+      textToolbar.style.display = 'none';
+    }
+  }
+
+  function saveActiveTextNow(el, immediate) {
+    var targetEl = el || activeTextEl;
+    if (!targetEl) return;
+    var key = targetEl.getAttribute('data-mq-text-key');
+    if (!key) return;
+
+    var innerA = targetEl.querySelector('a');
+    var outerA = targetEl.closest('a');
+    var hrefVal = innerA ? innerA.getAttribute('href') : (outerA && outerA !== innerA ? outerA.getAttribute('href') : (savedState.links && savedState.links[key] ? savedState.links[key] : null));
+    var txtVal = targetEl.textContent;
+    var fsVal = targetEl.style.getPropertyValue('font-size') || '';
+
+    savedState.texts[key] = txtVal;
+    if (fsVal) savedState.fontSizes[key] = fsVal;
+    if (hrefVal !== null) savedState.links[key] = hrefVal;
+    persistState();
+
+    function doPost() {
+      fetch('/api/save-text', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          page: PAGE_KEY,
+          key: key,
+          text: txtVal,
+          fontSize: fsVal,
+          href: hrefVal
+        })
+      }).then(function(r) { return r.json(); })
+        .then(function(res) {
+          if (res && res.ok) showSaveIndicator('✓ Tersimpan Otomatis');
+        }).catch(function(err) {
+          console.warn('Gagal simpan teks:', err);
+        });
+    }
+
+    clearTimeout(saveTextTimeout);
+    if (immediate) {
+      doPost();
+    } else {
+      saveTextTimeout = setTimeout(doPost, 300);
+    }
+  }
 
   if (btnText) {
     btnText.addEventListener('click', function() {
       editTextOn = !editTextOn;
+      if (editTextOn && editImgOn && btnImg) {
+        btnImg.click();
+      }
       document.body.classList.toggle('mq-edit-text-on', editTextOn);
       btnText.classList.toggle('active', editTextOn);
-      btnText.textContent = 'Edit Teks: ' + (editTextOn ? 'ON' : 'OFF');
-      document.querySelectorAll('p.framer-text').forEach(function(p) {
-        p.contentEditable = editTextOn ? 'true' : 'false';
+      btnText.textContent = 'Edit Text & Ukuran: ' + (editTextOn ? 'ON' : 'OFF');
+
+      document.querySelectorAll('p.framer-text, h1, h2, h3').forEach(function(el) {
+        if (editTextOn) {
+          unwrapAnimatedTextForEdit(el);
+          el.contentEditable = 'true';
+        } else {
+          el.contentEditable = 'false';
+          if (el.getAttribute('data-mq-animated') === '1' && !el.querySelector('a')) {
+            el.innerHTML = makeCharSpansJS(el.textContent);
+          }
+        }
       });
+      if (!editTextOn) {
+        deselectTextElement();
+      }
     });
   }
 
+  /* Prevent link navigation when clicking text in Edit Mode, select element & open panel */
+  document.addEventListener('click', function(e) {
+    if (!editTextOn) return;
+    if (e.target.closest && (e.target.closest('#mq-admin-bar') || e.target.closest('#mq-text-toolbar'))) return;
+    var p = e.target.closest && e.target.closest('p.framer-text, h1, h2, h3');
+    if (p) {
+      if (e.target.closest('a')) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      selectTextElement(p);
+    } else {
+      deselectTextElement();
+    }
+  }, true);
+
+  /* Inline typing on the page -> syncs to textarea & auto-saves */
   document.addEventListener('input', function(e) {
     if (!editTextOn) return;
-    var p = e.target.closest && e.target.closest('p.framer-text');
-    if (p) {
-      var k = p.getAttribute('data-mq-text-key');
-      if (k) {
-        savedState.texts[k] = p.textContent;
-        persistState();
+    var p = e.target.closest && e.target.closest('p.framer-text, h1, h2, h3');
+    if (p && !p.closest('#mq-text-toolbar')) {
+      if (activeTextEl === p && ttTextarea) {
+        ttTextarea.value = p.textContent;
       }
+      saveActiveTextNow(p, false);
     }
   });
+
+  /* Typing inside toolbar textarea -> syncs to element & auto-saves */
+  if (ttTextarea) {
+    ttTextarea.addEventListener('input', function() {
+      if (!activeTextEl) return;
+      var newTxt = ttTextarea.value;
+      var aTag = activeTextEl.querySelector('a');
+      if (aTag) {
+        aTag.textContent = newTxt;
+      } else {
+        activeTextEl.textContent = newTxt;
+      }
+      saveActiveTextNow(activeTextEl, false);
+    });
+  }
+
+  /* Font size controls */
+  function updateActiveFontSize(px) {
+    if (!activeTextEl) return;
+    var clamped = Math.max(8, Math.min(180, Math.round(Number(px) || 14)));
+    if (ttSizeSlider) ttSizeSlider.value = clamped;
+    if (ttSizeInput) ttSizeInput.value = clamped;
+    activeTextEl.style.setProperty('font-size', clamped + 'px', 'important');
+    activeTextEl.style.setProperty('--framer-font-size', clamped + 'px', 'important');
+    saveActiveTextNow(activeTextEl, true);
+  }
+
+  if (ttSizeSlider) {
+    ttSizeSlider.addEventListener('input', function() {
+      updateActiveFontSize(ttSizeSlider.value);
+    });
+  }
+  if (ttSizeInput) {
+    ttSizeInput.addEventListener('input', function() {
+      if (ttSizeInput.value) updateActiveFontSize(ttSizeInput.value);
+    });
+  }
+  if (ttSizeDec) {
+    ttSizeDec.addEventListener('click', function(e) {
+      e.preventDefault(); e.stopPropagation();
+      var cur = Number(ttSizeInput ? ttSizeInput.value : 14) || 14;
+      var step = cur <= 20 ? 1 : 2;
+      updateActiveFontSize(cur - step);
+    });
+  }
+  if (ttSizeInc) {
+    ttSizeInc.addEventListener('click', function(e) {
+      e.preventDefault(); e.stopPropagation();
+      var cur = Number(ttSizeInput ? ttSizeInput.value : 14) || 14;
+      var step = cur < 20 ? 1 : 2;
+      updateActiveFontSize(cur + step);
+    });
+  }
+  if (ttResetSize) {
+    ttResetSize.addEventListener('click', function(e) {
+      e.preventDefault(); e.stopPropagation();
+      if (!activeTextEl) return;
+      var key = activeTextEl.getAttribute('data-mq-text-key');
+      activeTextEl.style.removeProperty('font-size');
+      activeTextEl.style.removeProperty('--framer-font-size');
+      if (key && savedState.fontSizes) {
+        delete savedState.fontSizes[key];
+        persistState();
+      }
+      var resetPx = getElementFontSize(activeTextEl);
+      if (ttSizeSlider) ttSizeSlider.value = Math.min(180, resetPx);
+      if (ttSizeInput) ttSizeInput.value = resetPx;
+      saveActiveTextNow(activeTextEl, true);
+    });
+  }
+
+  /* Link controls */
+  if (ttLinkSave) {
+    ttLinkSave.addEventListener('click', function(e) {
+      e.preventDefault(); e.stopPropagation();
+      if (!activeTextEl || !ttLinkInput) return;
+      var url = ttLinkInput.value.trim();
+      if (!url) return;
+      if (!/^(https?:\/\/|mailto:|tel:|#|\/)/i.test(url)) url = 'https://' + url;
+      ttLinkInput.value = url;
+
+      var innerA = activeTextEl.querySelector('a');
+      var outerA = activeTextEl.closest('a');
+      var key = activeTextEl.getAttribute('data-mq-text-key');
+
+      if (outerA && outerA !== innerA) {
+        outerA.setAttribute('href', url);
+        var pill = outerA.closest('.mq-social-pill');
+        if (pill) {
+          var sid = pill.getAttribute('data-mq-social-id') || '';
+          fetch('/api/save-socials', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ page: PAGE_KEY, key: sid, sid: sid, dx: 0, dy: 0, url: url })
+          }).catch(function(){});
+        }
+      } else if (innerA) {
+        innerA.setAttribute('href', url);
+      } else {
+        var txt = activeTextEl.textContent;
+        activeTextEl.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener">' + txt + '</a>';
+      }
+      if (key) savedState.links[key] = url;
+      saveActiveTextNow(activeTextEl, true);
+    });
+  }
+
+  if (ttLinkRemove) {
+    ttLinkRemove.addEventListener('click', function(e) {
+      e.preventDefault(); e.stopPropagation();
+      if (!activeTextEl || !ttLinkInput) return;
+      ttLinkInput.value = '';
+      var innerA = activeTextEl.querySelector('a');
+      var outerA = activeTextEl.closest('a');
+      var key = activeTextEl.getAttribute('data-mq-text-key');
+      if (innerA) {
+        activeTextEl.textContent = innerA.textContent;
+      }
+      if (key && savedState.links) delete savedState.links[key];
+      saveActiveTextNow(activeTextEl, true);
+    });
+  }
+
+  /* Delete & Close buttons */
+  if (ttDeleteBtn) {
+    ttDeleteBtn.addEventListener('click', function(e) {
+      e.preventDefault(); e.stopPropagation();
+      if (!activeTextEl) return;
+      activeTextEl.textContent = '';
+      if (ttTextarea) ttTextarea.value = '';
+      saveActiveTextNow(activeTextEl, true);
+    });
+  }
+
+  if (ttCloseBtn) {
+    ttCloseBtn.addEventListener('click', function(e) {
+      e.preventDefault(); e.stopPropagation();
+      deselectTextElement();
+    });
+  }
+
+  /* -------------------------------------------------------------
+   * 2. IMAGE & BACKGROUND EDITING (+ CUTOUT HERO ON HOMEPAGE ONLY)
+   * ------------------------------------------------------------- */
+  var editImgOn = false;
+  var activeImgTarget = null;
+  var forceHeroCutout = false;
+  var btnImg = document.getElementById('mq-btn-edit-img');
+  var btnHeroCutout = document.getElementById('mq-btn-hero-cutout');
+  var fileInput = document.getElementById('mq-img-input');
+
+  function applyHeroCutoutToDOM(cutoutUrl) {
+    var bustUrl = cutoutUrl + (cutoutUrl.indexOf('?') === -1 ? ('?t=' + Date.now()) : '');
+    document.querySelectorAll('.framer-8u1f8n img, img[data-upload-slot="hero-cutout"]').forEach(function(hImg) {
+      hImg.removeAttribute('srcset');
+      hImg.src = bustUrl;
+      var hk = hImg.getAttribute('data-mq-img-key') || 'img_hero';
+      savedState.images[hk] = bustUrl;
+      savedState.images['hero-cutout'] = bustUrl;
+    });
+    persistState();
+    showSaveIndicator('✓ Cutout Hero Tersimpan!');
+  }
+
+  function runAutoCutoutHero(originalDataUrl) {
+    if (btnHeroCutout) btnHeroCutout.textContent = '⏳ Memproses Cutout...';
+    showSaveIndicator('⏳ Menghapus background foto...');
+
+    fetch('/api/cutout-hero', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dataUrl: originalDataUrl })
+    })
+      .then(function(r) { return r.json(); })
+      .then(function(res) {
+        var finalUrl = (res && (res.cutout || res.cutoutDataUrl)) || '';
+        if (finalUrl) {
+          applyHeroCutoutToDOM(finalUrl);
+        } else {
+          throw new Error('No cutout');
+        }
+        if (btnHeroCutout) btnHeroCutout.textContent = '✂️ Cutout Hero';
+      })
+      .catch(function(err) {
+        console.warn('Cutout gagal:', err);
+        if (btnHeroCutout) btnHeroCutout.textContent = '✂️ Cutout Hero';
+        showSaveIndicator('⚠️ Gagal memproses cutout');
+      });
+  }
+
+  function resetImageTarget(img) {
+    if (!img) return;
+    var k = img.getAttribute('data-mq-img-key') || '';
+    var slot = img.getAttribute('data-upload-slot') || '';
+    var defSrc = img.getAttribute('data-default-src') || '';
+
+    fetch('/api/delete-image', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        page: PAGE_KEY,
+        slot: slot,
+        imgKey: k,
+        defaultSrc: defSrc
+      })
+    }).then(function(r) { return r.json(); })
+      .then(function() {
+        if (defSrc) {
+          img.src = defSrc;
+          img.removeAttribute('srcset');
+        }
+        if (k && savedState.images) {
+          delete savedState.images[k];
+          delete savedState.images[PAGE_KEY + '_' + k];
+        }
+        if (slot && savedState.images) delete savedState.images[slot];
+        persistState();
+        showSaveIndicator('↺ Gambar Direset');
+      }).catch(function(err) {
+        console.warn('Gagal reset gambar:', err);
+      });
+  }
+
+  /* Dedicated Background Buttons */
+  var btnBgHero = document.getElementById('mq-btn-bg-hero');
+  if (btnBgHero) {
+    btnBgHero.addEventListener('click', function() {
+      var bgImg = document.querySelector('img[data-upload-slot="home-hero-bg"]') || document.querySelector('[data-framer-name="Hero Section"] > [data-framer-background-image-wrapper="true"] img');
+      if (bgImg) {
+        activeImgTarget = bgImg;
+        forceHeroCutout = false;
+        fileInput.value = '';
+        fileInput.click();
+      }
+    });
+  }
+
+  var btnResetHeroBg = document.getElementById('mq-btn-reset-hero-bg');
+  if (btnResetHeroBg) {
+    btnResetHeroBg.addEventListener('click', function() {
+      var bgImg = document.querySelector('img[data-upload-slot="home-hero-bg"]') || document.querySelector('[data-framer-name="Hero Section"] > [data-framer-background-image-wrapper="true"] img');
+      if (bgImg) resetImageTarget(bgImg);
+    });
+  }
+
+  var btnBgExp = document.getElementById('mq-btn-bg-exp');
+  if (btnBgExp) {
+    btnBgExp.addEventListener('click', function() {
+      var expImg = document.querySelector('img[data-upload-slot="about-experience-bg"]');
+      if (expImg) {
+        activeImgTarget = expImg;
+        forceHeroCutout = false;
+        fileInput.value = '';
+        fileInput.click();
+      }
+    });
+  }
+
+  var btnBgTools = document.getElementById('mq-btn-bg-tools');
+  if (btnBgTools) {
+    btnBgTools.addEventListener('click', function() {
+      var toolsImg = document.querySelector('img[data-upload-slot="about-tools-bg"]');
+      if (toolsImg) {
+        activeImgTarget = toolsImg;
+        forceHeroCutout = false;
+        fileInput.value = '';
+        fileInput.click();
+      }
+    });
+  }
+
+  var btnResetExp = document.getElementById('mq-btn-reset-exp');
+  if (btnResetExp) {
+    btnResetExp.addEventListener('click', function() {
+      var expImg = document.querySelector('img[data-upload-slot="about-experience-bg"]');
+      var toolsImg = document.querySelector('img[data-upload-slot="about-tools-bg"]');
+      if (expImg) resetImageTarget(expImg);
+      if (toolsImg) resetImageTarget(toolsImg);
+    });
+  }
+
+  var btnBgContact = document.getElementById('mq-btn-bg-contact');
+  if (btnBgContact) {
+    btnBgContact.addEventListener('click', function() {
+      var cBg = document.querySelector('img[data-upload-slot="contact-bg"]') || document.querySelector('[data-framer-name="contact section"] > [data-framer-background-image-wrapper="true"] img');
+      if (cBg) {
+        activeImgTarget = cBg;
+        forceHeroCutout = false;
+        fileInput.value = '';
+        fileInput.click();
+      }
+    });
+  }
+
+  var btnResetContact = document.getElementById('mq-btn-reset-contact');
+  if (btnResetContact) {
+    btnResetContact.addEventListener('click', function() {
+      var cBg = document.querySelector('img[data-upload-slot="contact-bg"]') || document.querySelector('[data-framer-name="contact section"] > [data-framer-background-image-wrapper="true"] img');
+      if (cBg) resetImageTarget(cBg);
+    });
+  }
+
+  if (btnHeroCutout) {
+    btnHeroCutout.addEventListener('click', function() {
+      forceHeroCutout = true;
+      activeImgTarget = document.querySelector('img[data-upload-slot="hero-cutout"]') || document.querySelector('.framer-8u1f8n img');
+      fileInput.value = '';
+      fileInput.click();
+    });
+  }
 
   if (btnImg && fileInput) {
     btnImg.addEventListener('click', function() {
       editImgOn = !editImgOn;
+      if (editImgOn && editTextOn && btnText) {
+        btnText.click();
+      }
       document.body.classList.toggle('mq-edit-img-on', editImgOn);
       btnImg.classList.toggle('active', editImgOn);
       btnImg.textContent = 'Upload Gambar: ' + (editImgOn ? 'ON' : 'OFF');
     });
 
+    /* Find the background <img> of the nearest section that owns one */
+    function findSectionBgImg(el) {
+      var node = el;
+      while (node && node !== document.body) {
+        if (node.children) {
+          for (var i = 0; i < node.children.length; i++) {
+            var ch = node.children[i];
+            if (ch.getAttribute && ch.getAttribute('data-framer-background-image-wrapper') === 'true') {
+              var bg = ch.querySelector('img');
+              if (bg) return bg;
+            }
+          }
+        }
+        node = node.parentElement;
+      }
+      return null;
+    }
+
     document.addEventListener('click', function(e) {
       if (!editImgOn) return;
-      var img = e.target.closest && e.target.closest('img');
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#mq-admin-bar') || t.closest('#mq-text-toolbar') || t.closest('#mq-mobile-nav-overlay')) return;
+
+      var img = null;
+      var grid2 = t.closest('[data-framer-name="Grid_2"]') || t.closest('.framer-yggjln');
+      var contactCard = t.closest('.framer-xri6hp');
+
+      if (t.tagName === 'IMG') {
+        /* Any image clicked directly: foreground OR section background */
+        img = t;
+      } else if (grid2) {
+        img = grid2.querySelector('img[data-upload-slot="about-portrait"]') || grid2.querySelector('img');
+      } else if (contactCard) {
+        img = contactCard.querySelector('img[data-upload-slot="contact-photo"]') || contactCard.querySelector('img');
+      } else {
+        var linkEl = t.closest('a');
+        if (linkEl) {
+          /* Card links: replace the card image; plain nav links keep working */
+          img = linkEl.querySelector('img');
+          if (!img) return;
+        } else {
+          /* Click on empty area / text of a section -> replace that section background */
+          img = findSectionBgImg(t);
+        }
+      }
+
       if (img && !img.closest('#mq-admin-bar')) {
         e.preventDefault();
         e.stopPropagation();
         activeImgTarget = img;
+        forceHeroCutout = Boolean(PAGE_KEY === 'home' && (img.getAttribute('data-upload-slot') === 'hero-cutout' || (img.closest && img.closest('.framer-8u1f8n'))));
         fileInput.value = '';
         fileInput.click();
       }
@@ -648,42 +1701,87 @@ body.mq-edit-img-on .framer-8u1f8n {
     fileInput.addEventListener('change', function(e) {
       var file = e.target.files && e.target.files[0];
       if (!file || !activeImgTarget) return;
+      var isHeroImg = (PAGE_KEY === 'home') && (forceHeroCutout || activeImgTarget.getAttribute('data-upload-slot') === 'hero-cutout' || Boolean(activeImgTarget.closest && activeImgTarget.closest('.framer-8u1f8n')));
+      forceHeroCutout = false;
+
       var reader = new FileReader();
       reader.onload = function(ev) {
-        var dataUrl = ev.target.result;
-        activeImgTarget.removeAttribute('srcset');
-        activeImgTarget.src = dataUrl;
-        var k = activeImgTarget.getAttribute('data-mq-img-key');
-        if (k) {
-          savedState.images[k] = dataUrl;
-          persistState();
+        var rawDataUrl = ev.target.result;
+        if (isHeroImg) {
+          runAutoCutoutHero(rawDataUrl);
+        } else {
+          function sendToServer(finalDataUrl) {
+            activeImgTarget.removeAttribute('srcset');
+            activeImgTarget.src = finalDataUrl;
+            var k = activeImgTarget.getAttribute('data-mq-img-key') || 'img_1';
+            var slot = activeImgTarget.getAttribute('data-upload-slot') || '';
+
+            showSaveIndicator('⏳ Menyimpan gambar...');
+
+            fetch('/api/save-image', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                page: PAGE_KEY,
+                slot: slot,
+                imgKey: k,
+                dataUrl: finalDataUrl
+              })
+            })
+              .then(function(r) { return r.json(); })
+              .then(function(res) {
+                if (res && res.ok) {
+                  var savedUrl = (res.url || finalDataUrl) + (res.url ? ('?t=' + Date.now()) : '');
+                  activeImgTarget.src = savedUrl;
+                  try {
+                    savedState.images[k] = savedUrl;
+                    savedState.images[PAGE_KEY + '_' + k] = savedUrl;
+                    if (slot) savedState.images[slot] = savedUrl;
+                    persistState();
+                  } catch (err) {}
+                  showSaveIndicator('✓ Gambar Tersimpan');
+                } else {
+                  throw new Error('Save failed');
+                }
+              })
+              .catch(function(err) {
+                console.warn('Gagal simpan ke server:', err);
+                showSaveIndicator('⚠️ Gagal simpan gambar');
+              });
+          }
+
+          var testImg = new Image();
+          testImg.onload = function() {
+            var maxDim = 2048;
+            var w = testImg.naturalWidth || testImg.width;
+            var h = testImg.naturalHeight || testImg.height;
+            if (w > maxDim || h > maxDim) {
+              var scale = Math.min(maxDim / w, maxDim / h);
+              var cvs = document.createElement('canvas');
+              cvs.width = Math.round(w * scale);
+              cvs.height = Math.round(h * scale);
+              var ctx = cvs.getContext('2d');
+              ctx.drawImage(testImg, 0, 0, cvs.width, cvs.height);
+              sendToServer(cvs.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.92));
+            } else {
+              sendToServer(rawDataUrl);
+            }
+          };
+          testImg.onerror = function() {
+            sendToServer(rawDataUrl);
+          };
+          testImg.src = rawDataUrl;
         }
       };
       reader.readAsDataURL(file);
     });
   }
 
-  
-  /* Contact Form Submit Handler */
-  var form = document.querySelector('form.framer-1e0t9tn');
-  if (form) {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var inputs = form.querySelectorAll('input.framer-form-input');
-      var textarea = form.querySelector('textarea.framer-form-input');
-      var name = (inputs[0] && inputs[0].value) ? inputs[0].value.trim() : '';
-      var email = (inputs[1] && inputs[1].value) ? inputs[1].value.trim() : '';
-      var msg = (textarea && textarea.value) ? textarea.value.trim() : '';
-      var btnP = form.querySelector('.framer-bnkvv4 p');
-      if (btnP) btnP.textContent = 'Sent ✓';
-      var mailto = 'mailto:shidy354@gmail.com?subject=' + encodeURIComponent('Portfolio Inquiry from ' + name) +
-                   '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
-      window.location.href = mailto;
-    });
-  }
+
 
 })();
 </script>
 
+<script id="mq-mobile-script" src="/assets/mobile.js" defer></script>
 </body>
 </html>

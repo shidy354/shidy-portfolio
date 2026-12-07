@@ -1,33 +1,31 @@
 {
   "cleanUrls": true,
+  "buildCommand": "node scripts/build_static.mjs",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/v2",
-      "destination": "/v2-home.html"
+      "destination": "/v2-home"
     },
     {
       "source": "/v2/work",
-      "destination": "/v2-work.html"
+      "destination": "/v2-work"
     },
     {
       "source": "/v2/about",
-      "destination": "/v2-about.html"
+      "destination": "/v2-about"
     },
     {
       "source": "/v2/contact",
-      "destination": "/v2-contact.html"
+      "destination": "/v2-contact"
     },
     {
       "source": "/v2/project/(.*)",
-      "destination": "/v2-project.html"
+      "destination": "/v2-project"
     },
     {
       "source": "/v2/(.*)",
-      "destination": "/v2-project.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/v2-project"
     }
   ]
 }

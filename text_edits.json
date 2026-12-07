@@ -70,5 +70,102 @@
   "deleted": {
     "txt-91": true
   },
-  "caseData": {}
+  "caseData": {},
+  "v2_texts": {
+    "about_p_18": {
+      "text": "Stacks Tools",
+      "fontSize": "",
+      "href": null
+    },
+    "home_p_22": {
+      "text": "shidy nur kholish",
+      "fontSize": "",
+      "href": null
+    },
+    "project_proj_performance-marketing_year": {
+      "text": "",
+      "fontSize": "",
+      "href": null
+    },
+    "project_p_0": {
+      "text": "",
+      "fontSize": "",
+      "href": null
+    },
+    "project_proj_social-media-marketing_year": {
+      "text": "",
+      "fontSize": "",
+      "href": null
+    },
+    "project_proj_social-media-marketing_client": {
+      "text": "Urban Group Indonesia (Mandatory, Mooiz, MS Kids) & Serenity Eco Guesthouse & Yoga",
+      "fontSize": "",
+      "href": null
+    },
+    "project_proj_photography_year": {
+      "text": "",
+      "fontSize": "",
+      "href": null
+    },
+    "project_proj_graphic-design_year": {
+      "text": "",
+      "fontSize": "",
+      "href": null
+    },
+    "project_proj_graphic-design_client": {
+      "text": "Serenity Eco Guesthouse, Urban Group  (Mandatory, Mskids)",
+      "fontSize": "",
+      "href": null
+    },
+    "about_p_34": {
+      "text": "Freelance",
+      "fontSize": "",
+      "href": null
+    },
+    "contact_social_label_instagram": {
+      "text": "Instagram",
+      "fontSize": "",
+      "href": "https://www.instagram.com/shidynur/"
+    },
+    "contact_social_label_linkedin": {
+      "text": "LinkedIn",
+      "fontSize": "",
+      "href": "https://www.linkedin.com/in/shidy-nur-kholish-65ab343bb/"
+    },
+    "contact_social_label_threads": {
+      "text": "Threads",
+      "fontSize": "",
+      "href": "https://www.threads.com/@shidynur"
+    },
+    "contact_social_label_tiktok": {
+      "text": "TikTok",
+      "fontSize": "",
+      "href": "https://www.tiktok.com/@shidy364?lang=en"
+    },
+    "home_social_label_instagram": {
+      "text": "Instagram",
+      "fontSize": "",
+      "href": "https://www.instagram.com/shidynur/"
+    },
+    "home_social_label_linkedin": {
+      "text": "LinkedIn",
+      "fontSize": "",
+      "href": "https://www.linkedin.com/in/shidy-nur-kholish-65ab343bb/"
+    },
+    "home_social_label_threads": {
+      "text": "Threads",
+      "fontSize": "",
+      "href": "https://www.threads.com/@shidynur"
+    },
+    "home_social_label_tiktok": {
+      "text": "TikTok",
+      "fontSize": "",
+      "href": "https://www.tiktok.com/@shidy364?lang=en"
+    },
+    "about_p_36": {
+      "text": "Serenity Eco Guesthouse & Yoga",
+      "fontSize": "10px",
+      "href": null
+    }
+  }
 }
