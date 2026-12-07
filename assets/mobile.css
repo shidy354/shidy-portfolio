@@ -684,6 +684,36 @@
     gap: 12px !important;
   }
 
+  /* Keep the stacked gallery frames proportional to their images. */
+  .framer-UEmye :is(.framer-1crw2qg, .framer-1ibbx4h, .framer-ge5rh6, .framer-u7uenn, .framer-mtra53) {
+    height: auto;
+    max-height: none;
+  }
+
+  .framer-UEmye :is(.framer-101kc94, .framer-vdepma, .framer-4u0u0e, .framer-3lfilt, .framer-euzgch) {
+    flex: none;
+    width: 100%;
+    height: auto;
+    padding: 0;
+  }
+
+  .framer-UEmye :is(.framer-101kc94, .framer-1ibbx4h, .framer-vdepma, .framer-4u0u0e, .framer-3lfilt, .framer-euzgch)
+    > [data-framer-background-image-wrapper] {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+  }
+
+  .framer-UEmye img[data-project-image] {
+    height: auto !important;
+  }
+
+  .framer-UEmye .framer-101kc94 > .framer-1wrt8q8 {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
   /* Project Intro & Details White Cards */
   .framer-UEmye .framer-1jpt73i,
   .framer-UEmye .framer-1deg6hj {
