@@ -59,6 +59,21 @@
 
     if (document.getElementById('mq-work-rolodex-indicator')) return;
 
+    function syncPhotoRatio() {
+      var slug = stage.getAttribute('href').split('/').pop();
+      var photo = stage.querySelector('img[alt="' + slug + '"]');
+      if (photo && photo.naturalWidth && photo.naturalHeight) {
+        stage.style.setProperty('--mq-work-photo-ratio', photo.naturalWidth / photo.naturalHeight);
+      }
+    }
+
+    stage.addEventListener('load', syncPhotoRatio, true);
+    new MutationObserver(syncPhotoRatio).observe(stage, {
+      attributes: true,
+      attributeFilter: ['href']
+    });
+    syncPhotoRatio();
+
     var totalSlots = 4;
     var indicator = document.createElement('div');
     indicator.id = 'mq-work-rolodex-indicator';

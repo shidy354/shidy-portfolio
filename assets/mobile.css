@@ -430,7 +430,7 @@
     border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
   }
 
-  /* --- 2F. WORK PAGE (/v2/work) — 3D Rolodex Mobile Tuning (Preserve Original Card Image Size) --- */
+  /* --- 2F. Work gallery on narrow screens --- */
   .framer-EPAlv .framer-1pkji1h,
   .framer-EPAlv .framer-co8cat,
   .framer-EPAlv .framer-12frvba,
@@ -438,39 +438,77 @@
     height: 56dvh !important;
   }
 
-  /* Fluid Category Title over 3D Card */
-  .framer-D4tq9 .framer-y3ketf {
-    width: 92vw !important;
-    max-width: 92vw !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    padding: 0 8px !important;
-    box-sizing: border-box !important;
-    pointer-events: none !important;
+  #mq-work-stage {
+    --mq-work-photo-max-height: clamp(90px, calc(100dvh - 255px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)), 450px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: max(18px, env(safe-area-inset-top, 0px)) 16px calc(122px + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
   }
 
-  .framer-D4tq9 .framer-y3ketf p {
-    font-size: clamp(1.75rem, 0.85rem + 5vw, 2.45rem) !important;
-    --framer-font-size: clamp(1.75rem, 0.85rem + 5vw, 2.45rem) !important;
-    line-height: 1.14 !important;
-    text-align: center !important;
-    --framer-text-alignment: center !important;
-    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65) !important;
+  #mq-work-stage > .framer-1c9ddo {
+    flex: none;
+    width: min(100%, 420px, calc(var(--mq-work-photo-max-height) * var(--mq-work-photo-ratio, 1.7778)));
+    height: auto;
+    aspect-ratio: var(--mq-work-photo-ratio, 1.7778);
   }
 
-  /* "Click to Explore" Pill cleanly below the 3D Card */
-  .framer-D4tq9 .framer-1nz7vgs {
-    top: calc(50% + 160px) !important;
-    bottom: auto !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    background: rgba(10, 10, 14, 0.56) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.24) !important;
-    padding: 7px 18px !important;
-    border-radius: 999px !important;
+  #mq-work-stage .framer-1c9ddo > div,
+  #mq-work-stage .framer-1c9ddo > div > div,
+  #mq-work-stage .framer-1c9ddo [data-framer-name="Image"] {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+
+  /* The Work animation rotates the middle layer. Clear the template's
+     rotations on its ancestors and image wrappers at this breakpoint. */
+  #mq-work-stage .framer-1c9ddo > div,
+  #mq-work-stage .framer-1c9ddo [data-framer-name="Image"] {
+    transform: none !important;
+  }
+
+  #mq-work-stage .framer-1c9ddo [data-framer-name="Image"] {
+    border-radius: 10px;
+  }
+
+  #mq-work-stage .framer-1c9ddo img[data-upload-slot] {
+    object-fit: contain !important;
+  }
+
+  #mq-work-stage > :is(.framer-y3ketf, .framer-1nz7vgs) {
+    position: relative;
+    inset: auto;
+    transform: none !important;
+  }
+
+  #mq-work-stage > .framer-y3ketf {
+    order: -1;
+    width: min(100%, 420px);
+    padding: 0;
+    pointer-events: none;
+  }
+
+  #mq-work-stage .framer-y3ketf p {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    --framer-font-size: clamp(1.4rem, 6vw, 2rem);
+    line-height: 1.14;
+    text-align: center;
+    --framer-text-alignment: center;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+  }
+
+  #mq-work-stage > .framer-1nz7vgs {
+    background: rgba(10, 10, 14, 0.56);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 7px 18px;
+    border-radius: 999px;
   }
 
   /* Mobile Rolodex Progress Indicator (1 / 4 + Dots + Swipe Hint) */
