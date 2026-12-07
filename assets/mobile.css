@@ -726,6 +726,7 @@
     box-sizing: border-box !important;
   }
 
+  .framer-UEmye .framer-u4mbgy,
   .framer-UEmye .framer-1pje7xa {
     width: 100% !important;
     max-width: 100% !important;
@@ -735,6 +736,7 @@
     font-size: clamp(1.65rem, 0.85rem + 4.5vw, 2.35rem) !important;
     --framer-font-size: clamp(1.65rem, 0.85rem + 4.5vw, 2.35rem) !important;
     line-height: 1.16 !important;
+    white-space: normal;
     text-align: center !important;
     --framer-text-alignment: center !important;
   }
@@ -743,6 +745,20 @@
   .framer-UEmye .framer-5tvt6s {
     width: 100% !important;
     max-width: 100% !important;
+  }
+
+  /* Let long client names and project captions wrap inside their cards. */
+  .framer-UEmye :is(.framer-jsiwb1, .framer-2ryoo4, .framer-1wrt8q8) {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .framer-UEmye :is(.framer-jsiwb1, .framer-2ryoo4, .framer-1wrt8q8) > [data-framer-component-type="RichTextContainer"] {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    --framer-text-alignment: center;
   }
 
   #mq-work-back-btn {
