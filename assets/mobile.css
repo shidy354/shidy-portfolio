@@ -439,45 +439,17 @@
   }
 
   #mq-work-stage {
-    --mq-work-photo-max-height: clamp(90px, calc(100dvh - 255px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)), 450px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: max(18px, env(safe-area-inset-top, 0px)) 16px calc(122px + env(safe-area-inset-bottom, 0px));
+    gap: 18px;
+    padding: 16px;
     box-sizing: border-box;
   }
 
   #mq-work-stage > .framer-1c9ddo {
-    flex: none;
-    width: min(100%, 420px, calc(var(--mq-work-photo-max-height) * var(--mq-work-photo-ratio, 1.7778)));
-    height: auto;
-    aspect-ratio: var(--mq-work-photo-ratio, 1.7778);
-  }
-
-  #mq-work-stage .framer-1c9ddo > div,
-  #mq-work-stage .framer-1c9ddo > div > div,
-  #mq-work-stage .framer-1c9ddo [data-framer-name="Image"] {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-  }
-
-  /* The Work animation rotates the middle layer. Clear the template's
-     rotations on its ancestors and image wrappers at this breakpoint. */
-  #mq-work-stage .framer-1c9ddo > div,
-  #mq-work-stage .framer-1c9ddo [data-framer-name="Image"] {
-    transform: none !important;
-  }
-
-  #mq-work-stage .framer-1c9ddo [data-framer-name="Image"] {
-    border-radius: 10px;
-  }
-
-  #mq-work-stage .framer-1c9ddo img[data-upload-slot] {
-    object-fit: contain !important;
+    display: none;
   }
 
   #mq-work-stage > :is(.framer-y3ketf, .framer-1nz7vgs) {
@@ -487,7 +459,6 @@
   }
 
   #mq-work-stage > .framer-y3ketf {
-    order: -1;
     width: min(100%, 420px);
     padding: 0;
     pointer-events: none;
@@ -500,15 +471,6 @@
     text-align: center;
     --framer-text-alignment: center;
     text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
-  }
-
-  #mq-work-stage > .framer-1nz7vgs {
-    background: rgba(10, 10, 14, 0.56);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    padding: 7px 18px;
-    border-radius: 999px;
   }
 
   /* Mobile Rolodex Progress Indicator (1 / 4 + Dots + Swipe Hint) */
