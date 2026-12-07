@@ -41,16 +41,6 @@ if os.path.exists(workspace_text_edits_path):
     except Exception as e:
         print("Could not load workspace text_edits:", e)
 
-modal_images = {}
-opt_modals_path = os.path.join(SCRATCH_DIR, "optimized_modals.json")
-ws_modals_path = os.path.join(WORKSPACE_DIR, "modal_images.json")
-if os.path.exists(opt_modals_path):
-    with open(opt_modals_path, "r", encoding="utf-8") as f:
-        modal_images = json.load(f)
-elif os.path.exists(ws_modals_path):
-    with open(ws_modals_path, "r", encoding="utf-8") as f:
-        modal_images = json.load(f)
-
 # Ensure /assets/uploads/hero-cutout.png is saved on disk so v2-home.html uses a fast static URL
 uploads_dir = os.path.join(WORKSPACE_DIR, "assets", "uploads")
 os.makedirs(uploads_dir, exist_ok=True)
@@ -107,7 +97,7 @@ def tag_static_keys(html, page_key=None):
     def repl_img(m):
         nonlocal img_idx
         tag = m.group(0)
-        if "data-mq-img-key" in tag:
+        if "data-mq-img-key" in tag or "data-project-image" in tag:
             return tag
         key = f"img_{img_idx}"
         img_idx += 1
@@ -2311,18 +2301,25 @@ def build_project_page():
         page_title="Project Details — Shidy Nur Kholish Portfolio"
     )
 
-    p1_modals = modal_images.get("#project-1", [])
-    p1_cover = uploads.get("project-1-thumb", "")
-    p2_cover = uploads.get("project-2-thumb", "")
-    p4_cover = uploads.get("project-4-thumb", "")
-    p5_cover = uploads.get("project-5-thumb", "")
+    # Leave the shared page free of template copy before the route selects a project.
+    for cls in ("framer-eoykxn", "framer-z4fsce", "framer-1pje7xa",
+                "framer-1vl3u0n", "framer-5tvt6s", "framer-1d2pe5t", "framer-1ky2vjr"):
+        html = replace_div_p_inner(html, cls, [""])
 
-    margot_img_1 = "https://framerusercontent.com/images/QBRWSy2I75Mr05BdrILRJlEPQ0.png"
-    margot_img_2 = "https://framerusercontent.com/images/jQ2yL9asf5zfbA0uXGqxBaayB1I.png"
-    margot_img_3 = "https://framerusercontent.com/images/ZWTyXvcmnpCuRu1lLR90YmK3K8I.png"
-    margot_img_4 = "https://framerusercontent.com/images/sBKu6ex2qgnGWdIGBGSlqEx4E.png"
-    margot_img_5 = "https://framerusercontent.com/images/DiOickccrMLZB76F5aGM3pXo74I.png"
-    margot_img_6 = "https://framerusercontent.com/images/VYfZg2TkGtsL9TRfcHR7ZyFpv2o.png"
+    # Keep the gallery frames, but give the browser no template images to request.
+    gallery_classes = ("framer-101kc94", "framer-1ibbx4h", "framer-vdepma",
+                       "framer-4u0u0e", "framer-3lfilt", "framer-euzgch")
+    for slot, cls in enumerate(gallery_classes):
+        image_pattern = re.compile(
+            r'(<div\s+class="[^"]*\b' + re.escape(cls) + r'\b[^"]*"[^>]*>.*?<img)(\s[^>]*)(>)',
+            re.S,
+        )
+
+        def clear_template_image(match):
+            attrs = re.sub(r'\s(?:src|srcset|sizes|alt)="[^"]*"', '', match[2])
+            return f'{match[1]}{attrs} data-project-image="{slot}" alt=""{match[3]}'
+
+        html = image_pattern.sub(clear_template_image, html, count=1)
 
     perf_mkt_entry = {
         "year": "Performance Marketing",
@@ -2337,15 +2334,7 @@ def build_project_page():
             "menyusun strategi creative marketing & copywriting persuasif, serta berkolaborasi erat dengan tim sales/in-house agent "
             "hingga tahap site visit dan transaksi (closing)."
         ),
-        "next_slug": "social-media-marketing",
-        "images": [
-            p1_cover,
-            p1_modals[0] if len(p1_modals) > 0 else p1_cover,
-            p1_modals[1] if len(p1_modals) > 1 else p1_cover,
-            p1_modals[2] if len(p1_modals) > 2 else p1_cover,
-            p1_modals[3] if len(p1_modals) > 3 else p1_cover,
-            p1_cover,
-        ]
+        "next_slug": "social-media-marketing"
     }
 
     social_mkt_entry = {
@@ -2360,15 +2349,7 @@ def build_project_page():
             "Merancang materi visual terintegrasi: konten feed/story/reels media sosial, kampanye digital interaktif, "
             "hingga penguatan identitas visual promosi brand."
         ),
-        "next_slug": "photography",
-        "images": [
-            p2_cover,
-            margot_img_2,
-            margot_img_3,
-            margot_img_4,
-            margot_img_5,
-            p2_cover,
-        ]
+        "next_slug": "photography"
     }
 
     photo_entry = {
@@ -2377,15 +2358,7 @@ def build_project_page():
         "title": "PHOTOGRAPHY",
         "intro": "Photography & Visual Documentation — Duty Free Indonesia.",
         "details": "Dokumentasi fotografi komersial, produk, dan lifestyle untuk kebutuhan kampanye visual brand.",
-        "next_slug": "graphic-design",
-        "images": [
-            margot_img_1,
-            margot_img_2,
-            margot_img_3,
-            margot_img_4,
-            margot_img_5,
-            margot_img_6,
-        ]
+        "next_slug": "graphic-design"
     }
 
     graphic_design_entry = {
@@ -2400,15 +2373,7 @@ def build_project_page():
             "Mengembangkan materi desain grafis terpadu guna meningkatkan eksposur brand dan daya tarik visual "
             "di berbagai touchpoint online maupun offline."
         ),
-        "next_slug": "performance-marketing",
-        "images": [
-            p4_cover,
-            p5_cover,
-            margot_img_3,
-            margot_img_4,
-            margot_img_5,
-            p4_cover,
-        ]
+        "next_slug": "performance-marketing"
     }
 
     projects_db = {
@@ -2416,20 +2381,21 @@ def build_project_page():
         "social-media-marketing": social_mkt_entry,
         "photography": photo_entry,
         "graphic-design": graphic_design_entry,
-        # Margot slug aliases
-        "figure-ai": perf_mkt_entry,
-        "skyline": social_mkt_entry,
-        "metropolis": photo_entry,
-        "broadway": graphic_design_entry,
-        "vortex": perf_mkt_entry,
-        "streetlight": social_mkt_entry,
-        "soundscapes": photo_entry,
-        # Keep compatibility aliases for old slugs
-        "pertama-property": perf_mkt_entry,
-        "urban-group-indonesia": social_mkt_entry,
-        "duty-free-indonesia": photo_entry,
-        "serenity-eco-guesthouse": graphic_design_entry,
-        "other-projects": graphic_design_entry,
+    }
+    project_aliases = {
+        # Keep old project URLs working.
+        "figure-ai": "performance-marketing",
+        "skyline": "social-media-marketing",
+        "metropolis": "photography",
+        "broadway": "graphic-design",
+        "vortex": "performance-marketing",
+        "streetlight": "social-media-marketing",
+        "soundscapes": "photography",
+        "pertama-property": "performance-marketing",
+        "urban-group-indonesia": "social-media-marketing",
+        "duty-free-indonesia": "photography",
+        "serenity-eco-guesthouse": "graphic-design",
+        "other-projects": "graphic-design",
     }
 
     # Widen project title container (.framer-1pje7xa) so longer titles fit cleanly
@@ -2442,18 +2408,23 @@ def build_project_page():
   var PROJECTS_DB = {json.dumps(projects_db, ensure_ascii=False)};
   var pathParts = location.pathname.replace(/\\/+$/, '').split('/');
   var slug = pathParts[pathParts.length - 1] || 'performance-marketing';
-  if (!PROJECTS_DB[slug]) {{
-    slug = 'performance-marketing';
+  var PROJECT_ALIASES = {json.dumps(project_aliases)};
+  var canonicalSlug = PROJECT_ALIASES[slug] || slug;
+  if (!Object.prototype.hasOwnProperty.call(PROJECTS_DB, canonicalSlug)) {{
+    slug = canonicalSlug = 'performance-marketing';
   }}
-  var data = PROJECTS_DB[slug];
+  var data = PROJECTS_DB[canonicalSlug];
 
   function setDivText(cls, fieldName, txt, asChars) {{
     var p = document.querySelector('.' + cls + ' p');
     if (!p) return;
     var scopedKey = 'proj_' + slug + '_' + fieldName;
     p.setAttribute('data-mq-text-key', scopedKey);
-    if (savedState.texts && savedState.texts[scopedKey] !== undefined) {{
-      txt = savedState.texts[scopedKey];
+    var savedKey = savedState.texts[scopedKey] === undefined
+      ? 'proj_' + canonicalSlug + '_' + fieldName
+      : scopedKey;
+    if (savedState.texts && savedState.texts[savedKey] !== undefined) {{
+      txt = savedState.texts[savedKey];
     }}
     if (asChars) {{
       p.setAttribute('data-mq-animated', '1');
@@ -2461,14 +2432,14 @@ def build_project_page():
     }} else {{
       p.textContent = txt;
     }}
-    if (savedState.fontSizes && savedState.fontSizes[scopedKey]) {{
-      var fs = String(savedState.fontSizes[scopedKey]).trim();
+    if (savedState.fontSizes && savedState.fontSizes[savedKey]) {{
+      var fs = String(savedState.fontSizes[savedKey]).trim();
       if (fs && !fs.endsWith('px')) fs += 'px';
       p.style.setProperty('font-size', fs, 'important');
       p.style.setProperty('--framer-font-size', fs, 'important');
     }}
-    if (savedState.links && savedState.links[scopedKey]) {{
-      var l = savedState.links[scopedKey];
+    if (savedState.links && savedState.links[savedKey]) {{
+      var l = savedState.links[savedKey];
       if (l && l !== '#' && l !== 'none' && l !== 'hapus') {{
         p.innerHTML = '<a href="' + l + '" target="_blank" rel="noopener">' + txt + '</a>';
       }}
@@ -2490,27 +2461,19 @@ def build_project_page():
     }}
   }});
 
-  /* Populate the 6 project showcase image slots with slug-scoped slots */
-  var imgContainers = [
-    '.framer-101kc94 img',
-    '.framer-1ibbx4h img',
-    '.framer-vdepma img',
-    '.framer-4u0u0e img',
-    '.framer-3lfilt img',
-    '.framer-euzgch img'
-  ];
-  imgContainers.forEach(function(sel, idx) {{
-    var img = document.querySelector(sel);
-    if (!img) return;
+  /* Resolve gallery images for the requested route and keep alias-specific edits. */
+  document.querySelectorAll('img[data-project-image]').forEach(function(img) {{
+    var idx = img.getAttribute('data-project-image');
     var slotName = 'proj-' + slug + '-img-' + idx;
     var imgKeyName = 'proj_' + slug + '_img_' + idx;
-    var defImg = (data.images && data.images[idx]) ? data.images[idx] : '';
+    var defaultSrc = savedState.images['proj-' + canonicalSlug + '-img-' + idx];
+    var customSrc = savedState.images[slotName] || savedState.images[imgKeyName]
+      || savedState.images['project_' + imgKeyName] || defaultSrc;
     img.setAttribute('data-upload-slot', slotName);
     img.setAttribute('data-mq-img-key', imgKeyName);
-    if (defImg) img.setAttribute('data-default-src', defImg);
-    var customSrc = (savedState.images && (savedState.images[slotName] || savedState.images[imgKeyName] || savedState.images['project_' + imgKeyName])) || defImg;
+    if (defaultSrc) img.setAttribute('data-default-src', defaultSrc);
     if (customSrc) {{
-      img.removeAttribute('srcset');
+      img.alt = data.title;
       img.src = customSrc;
     }}
   }});
